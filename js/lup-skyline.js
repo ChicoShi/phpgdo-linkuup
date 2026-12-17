@@ -11,7 +11,35 @@
   }
   const up=document.querySelector('.lup-back-top');
   if(up)up.addEventListener('click',()=>document.querySelector('#sidebarToggle')?.focus({preventScroll:true}));
-  document.querySelectorAll('.lup-destination').forEach(b=>b.addEventListener('focus',()=>b.scrollIntoView({block:'nearest',inline:'nearest'})));
+  const fitButton=button=>{
+   const panel=button.closest('.local-guide');
+   if(panel){
+    panel.style.removeProperty('top');
+    panel.style.removeProperty('bottom');
+   }
+
+   const rect=button.getBoundingClientRect();
+   const top=72, bottom=window.innerHeight-16;
+   if(rect.top>=top && rect.bottom<=bottom)return;
+   if(!panel){
+    button.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    return;
+   }
+   // Scrolling the document would change the active category in this pinned scene.
+   const delta=rect.top<top ? top-rect.top : bottom-rect.bottom;
+   panel.style.top=delta+'px';
+   panel.style.bottom=-delta+'px';
+  };
+  const places=document.querySelectorAll('.lup-destination');
+  places.forEach(button=>button.addEventListener('focus',()=>fitButton(button)));
+  if(places.length)window.addEventListener('resize',()=>{
+   const focused=document.activeElement;
+   if(focused?.matches('.lup-destination'))fitButton(focused);
+   else document.querySelectorAll('.local-guide').forEach(panel=>{
+    panel.style.removeProperty('top');
+    panel.style.removeProperty('bottom');
+   });
+  });
  };
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();

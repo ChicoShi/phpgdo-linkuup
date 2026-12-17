@@ -47,8 +47,18 @@ function seekPlace(index){
  shown=destination;schedule();
 }
 openGuide.addEventListener('click',e=>{
- if(!pinMode.matches)return;
- e.preventDefault();e.stopImmediatePropagation();seekPlace(0);
+ // The opening link becomes inert when the pinned guide takes its place.
+ // Wait for followPlaces to reveal the controls before moving focus.
+ if(pinMode.matches){
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  seekPlace(0);
+ }
+ requestAnimationFrame(()=>{
+  const button=categories.find(b=>b.getAttribute('aria-pressed')==='true') || categories[0];
+  if(!button?.getClientRects().length)return;
+  button.focus({preventScroll:true});
+ });
 },true);
 categories.forEach((b,index)=>b.addEventListener('click',()=>{
  if(pinMode.matches)seekPlace(houses.findIndex(h=>h.index===index));
