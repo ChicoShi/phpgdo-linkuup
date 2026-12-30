@@ -61,6 +61,20 @@ final class Ordering
         $state['orders'][]=$order; return $order;
     }
 
+    /** A new venue operator must explicitly approve the menu and order intake. */
+    public static function syncVenue(array &$state, string $id, string $name, string $owner): void
+    {
+        if ((string)($state['venue']['owner'] ?? '') !== $owner) {
+            $state['menuPublished'] = false;
+            $state['orderingEnabled'] = false;
+            $state['revision']++;
+        } else {
+            // Legacy menus with active ordering were already published.
+            $state['menuPublished'] ??= ($state['orderingEnabled'] ?? false) === true;
+        }
+        $state['venue'] = ['id' => $id, 'name' => $name, 'owner' => $owner];
+    }
+
     public static function operator(array $state, string $user): void
     {
         if ($state['venue']['owner']!==$user) throw new \RuntimeException('Keine Berechtigung für diese Location');

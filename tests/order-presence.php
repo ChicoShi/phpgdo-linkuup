@@ -37,6 +37,17 @@ Ordering::publication($s,'owner',false);check(!$s['menuPublished'],'pausing draf
 Ordering::publication($s,'owner',true);check($s['menuPublished']&&$s['orderingEnabled'],'explicit release publishes menu and starts orders');
 $request=['key'=>'presence-order-123','table'=>'1','lines'=>[['id'=>'tea','qty'=>1]],'expectedTotal'=>300];
 $first=Ordering::place($s,'guest',$request);
+$transfer = $s;
+$transfer['revision'] = 7;
+Ordering::syncVenue($transfer, '1', 'Neuer Name', 'owner');
+check($transfer['orderingEnabled'] && $transfer['revision'] === 7, 'rename retains publication');
+Ordering::syncVenue($transfer, '1', 'Neuer Name', 'next');
+check(!$transfer['orderingEnabled'] && !$transfer['menuPublished'], 'operator change resets both grants');
+check($transfer['menu'] === $s['menu'] && $transfer['orders'] === $s['orders'], 'draft and ledger retained');
+Ordering::syncVenue($transfer, '1', 'Neuer Name', 'next');
+check($transfer['revision'] === 8 && !$transfer['menuPublished'], 'old revision invalidated once');
+Ordering::menuPublication($transfer, 'next', true);
+check($transfer['menuPublished'] && !$transfer['orderingEnabled'], 'new operator may publish the card alone');
 Ordering::publication($s,'owner',false);check($s['menuPublished']&&!$s['orderingEnabled'],'pause retains published menu');
 check(Ordering::place($s,'guest',$request)['id']===$first['id'],'existing idempotent retry remains possible after pause');
 check(count($s['orders'])===1,'retry never creates second order');

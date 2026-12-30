@@ -108,11 +108,8 @@ final class GastroLocal extends MethodAjax
                 if($manage && !$mfa['verified'] && $action!=='state')throw new \RuntimeException('Betreiberzugriff bitte mit Authenticator bestätigen',403);
                 $store['rooms'][$rid] ??= ['venue'=>['id'=>$rid,'name'=>$room->getName(),'owner'=>$owner],'revision'=>1,'menu'=>[],'orders'=>[],'tableCount'=>20,'menuReady'=>false,'tablesReady'=>false,'menuPublished'=>false,'orderingEnabled'=>false];
                 $s=&$store['rooms'][$rid];
-                // Legacy enabled menus were already published. A never-published
-                // draft is not made public merely because it contains rows.
-                $s['menuPublished'] ??= ($s['orderingEnabled'] ?? false) === true;
                 // Authority is always resolved from GDO, never from browser or old persisted owner.
-                $s['venue']=['id'=>$rid,'name'=>$room->getName(),'owner'=>$owner];
+                Ordering::syncVenue($s, $rid, $room->getName(), $owner);
                 $presence = Presence::status(!$inactive && $approved && $s['orderingEnabled'] === true, $r['position'] ?? null,
                     (int)floor(microtime(true) * 1000),
                     static fn(float $lat, float $lng): bool => $room->isInChatRange($lat, $lng, null));
