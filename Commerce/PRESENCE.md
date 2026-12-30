@@ -9,6 +9,11 @@ Datensätzen gilt nur eine aktuell aktivierte Bestellfunktion als belegte frühe
 Veröffentlichung; ein bereits pausierter alter Entwurf muss einmal freigegeben
 werden, bevor seine Karte sichtbar wird.
 
+Mit `menu-publication` kann der bestätigte Betreiber die Karte separat anzeigen.
+Das startet keine Bestellannahme. Beim Ausblenden pausieren neue Bestellungen.
+Die Bearbeitung vorhandener Bestellungen bleibt möglich. Beide Schalter prüfen
+die aktuelle Revision, bevor sie den Stand speichern.
+
 ## HTTP-Vertrag
 
 `state` bleibt als GET ohne Standort lesbar. Für eine Standortprüfung unterstützt

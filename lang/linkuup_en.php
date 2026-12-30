@@ -6,6 +6,11 @@ return [
 
 	'lup_welcome' => 'Welcome!',
 	'lup_home' => 'LinkUUp',
+	'lup_operator_login' => 'Sign in with your account to register your business or check your application status.',
+	'lup_bind_ip_help' => 'Choosing “Yes” ties this session to your current IP address. If you switch from Wi-Fi to mobile data, for example, you may need to sign in again.',
+	'lup_recovery_choice' => 'Enter your username or email address.',
+	'lup_recovery_submit' => 'Request a password reset',
+	'lup_recovery_back' => 'Back to sign in',
 	'lup_login_required' => 'This area is for signed-in members. <a href="%s">Sign in</a>.',
 	'lup_back_to_backend' => 'Back to LinkUUp',
 	'lup_landing_kicker' => 'Local connection, on your terms',

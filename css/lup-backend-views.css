@@ -30,8 +30,8 @@ html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap :is(.accordion,.gdt-accordeon) { padding:0; margin:0 0 16px; background:none; border:0; box-shadow:none; }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-item { border:1px solid var(--view-line); border-radius:14px; background:var(--view-panel); overflow:hidden; }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-header { margin:0; padding:0; }
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-button { padding:17px 20px; min-height:54px; background:var(--view-panel); color:#d5dee9; font-size:14px; font-weight:500; border:0; border-radius:0; box-shadow:none; }
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-button:not(.collapsed) { background:var(--view-raised); color:#dae8fa; }
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-button { padding:17px 20px; min-height:54px; background:var(--view-panel); color:var(--view-text); font-size:14px; font-weight:500; border:0; border-radius:0; box-shadow:none; }
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-button:not(.collapsed) { background:var(--view-raised); color:var(--view-text); }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-body { padding:20px; border-top:1px solid var(--view-line); }
 /* Forms remain normal document flow; no nested display windows. */
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt-form:is(#form,.gdt-form) { padding:24px; margin:0 auto 24px; }
@@ -40,19 +40,19 @@ html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt-form:is(#form,.gdt-form) .card-title { font-size:26px; letter-spacing:-.035em; }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap :is(.gdt-form-inner,.gdt-form-fields) { background:none; padding:0; border:0; }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt-form:is(#form,.gdt-form) .card-footer { padding:20px 0 0; }
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt-form:is(#form,.gdt-form) :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=submit]),select,textarea):not(:where(.CodeMirror *)) { max-width:100%; border-color:#a0b8d545; background:#101b2d; color:#eaeff6; }
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt-form:is(#form,.gdt-form) :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=submit]),select,textarea):not(:where(.CodeMirror *)) { max-width:100%; border-color:#a0b8d545; background:var(--shell-field); color:#eaeff6; }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .accordion-body .gdt-form { border:0; margin:0; padding:0; }
 /* Tables, pagination and the bottom of long views. */
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap :is(th,td) { padding:13px 14px; border-color:var(--view-line); font-size:14px; font-weight:400; line-height:1.5; }
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap th { background:#22273a; color:#b6c2d1; font-size:11px; letter-spacing:.035em; }
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap td { background:var(--view-panel); color:#d9e2ed; }
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap th { background:var(--view-raised); color:var(--view-muted); font-size:11px; letter-spacing:.035em; }
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap td { background:var(--view-panel); color:var(--view-text); }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap td a { font-size:14px; font-weight:500; text-decoration:none; }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .pagination { display:flex; flex-wrap:wrap; gap:6px; margin:24px 0; padding:0; }
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .page-link { display:grid; place-items:center; min-width:44px; min-height:44px; border:1px solid var(--view-line); border-radius:10px; background:var(--view-panel); color:#bcccdf; }
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .page-link { display:grid; place-items:center; min-width:44px; min-height:44px; border:1px solid var(--view-line); border-radius:10px; background:var(--view-panel); color:var(--view-text); }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .page-item.active .page-link { background:#394a5f; border-color:#a1c5f255; color:white; }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) > footer { padding:18px 24px; border-top:1px solid var(--view-line); }
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #bottom { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 24px; max-width:1000px; margin:auto; padding:0; }
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #bottom a { font:400 13px/1.5 Ubuntu,'Segoe UI',sans-serif; padding:10px 0; text-decoration:none; color:#a6b2c1; }
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #bottom a { font:400 13px/1.5 Ubuntu,'Segoe UI',sans-serif; padding:10px 0; text-decoration:none; color:var(--view-muted); }
 @media(max-width:760px) {
  html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap { padding:24px 16px 40px; }
  html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdt-form:is(#form,.gdt-form) { padding:20px 16px; }
@@ -69,8 +69,8 @@ html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap :is(
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap th {font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;background:var(--view-raised);}
 html.lup-backend-ui body.lup-backend #content-wrap th :is(label,a) {margin:0;line-height:1.5;color:inherit;text-decoration:none;}
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-table-order a {display:inline-flex;align-items:center;gap:7px;min-height:36px;}
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap tbody tr:nth-child(even) td {background:#193047;}
-html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap tbody tr:hover td {background:#234359;}
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap tbody tr:nth-child(even) td {background:var(--shell-tint);}
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap tbody tr:hover td {background:var(--view-raised);}
 html.lup-backend-ui body.lup-backend #content-wrap .gdo-table-caption {padding:18px 0 12px;}
 html.lup-backend-ui body.lup-backend #content-wrap .gdo-table-caption h3 {margin:0;font-size:20px;}
 html.lup-backend-ui body.lup-backend #content-wrap .gdo-pagemenu ul {display:flex;align-items:center;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0;padding:0;}
@@ -83,19 +83,19 @@ html.lup-backend-ui body.lup-backend #content-wrap .lup-section-nav a[aria-curre
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap :is(.card,.gdt-form,.lup-section-nav a,.gdo-pagemenu a,table,tr,th,td) {animation:none;transform:none;transition:background-color 140ms ease,border-color 140ms ease;}
 @media(max-width:760px){html.lup-backend-ui body.lup-backend #content-wrap :is(th,td){padding:11px 12px;}html.lup-backend-ui body.lup-backend #content-wrap .lup-section-nav .gdt-link{flex:1 1 120px;}}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll :is(table,th,td,button) {font-family:Ubuntu,'Segoe UI',sans-serif;}
-html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll td :is(button,.btn) {min-height:44px;padding:7px 12px;border:1px solid #b5cfee44;border-radius:12px;background:#b5cfee15;color:#d9e6f7;box-shadow:none;white-space:nowrap;font-size:13px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll td :is(button,.btn) {min-height:44px;padding:7px 12px;border:1px solid #b5cfee44;border-radius:12px;background:#b5cfee15;color:var(--view-text);box-shadow:none;white-space:nowrap;font-size:13px;}
 
 /* Native GDO, Bootstrap and asynchronously inserted tables share this class. */
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table {display:table;width:100%;margin:0;border-collapse:separate;border-spacing:0;border:0;border-radius:0;background:var(--view-panel);color:#dee6ef;font:400 14px/1.5 Ubuntu,'Segoe UI',sans-serif;}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table {display:table;width:100%;margin:0;border-collapse:separate;border-spacing:0;border:0;border-radius:0;background:var(--view-panel);color:var(--view-text);font:400 14px/1.5 Ubuntu,'Segoe UI',sans-serif;}
 html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table :is(thead,tbody,tfoot,tr) {background:transparent;color:inherit;box-shadow:none;animation:none;transform:none;}
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table th {background:var(--view-raised);color:#ccd9e9;font-weight:500;text-align:left;text-transform:none;}
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table td {background:var(--view-panel);color:#dee6ef;}
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table tbody tr:nth-child(even) td {background:#193047;}
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table tbody tr:hover td {background:#234359;}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table th {background:var(--view-raised);color:var(--view-text);font-weight:500;text-align:left;text-transform:none;}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table td {background:var(--view-panel);color:var(--view-text);}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table tbody tr:nth-child(even) td {background:var(--shell-tint);}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table tbody tr:hover td {background:var(--view-raised);}
 html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table :is(th,td) {padding:12px 15px;border:0;border-bottom:1px solid #b5cfee20;font:inherit;vertical-align:middle;}
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table a {color:#c0d7f3;text-decoration:none;}
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select) {min-height:44px;max-width:100%;padding:7px 10px;border:1px solid #b5cfee40;border-radius:8px;background:#101b2d;color:#e5ecf5;box-sizing:border-box;font:inherit;}
-html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table :is(button,.btn,input[type=submit]) {min-height:44px;padding:7px 12px;border:1px solid #b5cfee44;border-radius:12px;background:#b5cfee15;color:#d9e6f7;box-shadow:none;font:500 13px/1.5 Ubuntu,'Segoe UI',sans-serif;}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table a {color:var(--view-accent);text-decoration:none;}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select) {min-height:44px;max-width:100%;padding:7px 10px;border:1px solid #b5cfee40;border-radius:8px;background:var(--shell-field);color:var(--view-text);box-sizing:border-box;font:inherit;}
+html.lup-backend-ui body.lup-backend #content-wrap table.lup-data-table :is(button,.btn,input[type=submit]) {min-height:44px;padding:7px 12px;border:1px solid #b5cfee44;border-radius:12px;background:#b5cfee15;color:var(--view-text);box-shadow:none;font:500 13px/1.5 Ubuntu,'Segoe UI',sans-serif;}
 
 /* Common actions: GDO wrappers, native forms and Bootstrap use the same scale. */
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap > * { min-width:0; max-width:100%; }
@@ -113,11 +113,11 @@ html.lup-backend-ui body.lup-backend #content-wrap :is(.btn,button:not(.accordio
 html.lup-backend-ui body.lup-backend #content-wrap :is(.gdt-submit,.gdt-button):has(> input,> button,> a) { display:block; padding:0; border:0; background:none; box-shadow:none; }
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-submit > .gdo-icon { display:none; }
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-submit input { display:block; position:static; width:100%; transform:none; }
-html.lup-backend-ui body.lup-backend #content-wrap :is(.btn-primary,button[type=submit],input[type=submit],.lup-admin-action-primary) { background:var(--shell-accent); border-color:#d9f3ff60; color:#102136; }
-html.lup-backend-ui body.lup-backend #content-wrap :is(.btn-danger,.gdt-delete,.gdt-button-delete) { background:#ed829819; border-color:#ed82985c; color:#ffbdc9; }
+html.lup-backend-ui body.lup-backend #content-wrap :is(.btn-primary,button[type=submit],input[type=submit],.lup-admin-action-primary) { background:var(--shell-accent); border-color:#d9f3ff60; color:var(--shell-on-accent); }
+html.lup-backend-ui body.lup-backend #content-wrap :is(.btn-danger,.gdt-delete,.gdt-button-delete) { background:#ed829819; border-color:#ed82985c; color:var(--shell-danger); }
 html.lup-backend-ui body.lup-backend #content-wrap :is(.btn,button:not(.accordion-button),input[type=submit],.gdt-button > a):hover { border-color:#bce8fa70; box-shadow:var(--shell-highlight); }
 html.lup-backend-ui body.lup-backend #content-wrap :is(button,input,.btn):is(:disabled,[aria-disabled=true],.disabled) { opacity:.45; cursor:not-allowed; box-shadow:none; }
-html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),select,textarea):not(:where(.CodeMirror *)) { width:100%; min-height:48px; padding:12px 14px; padding-left:var(--field-leading,14px); border:1px solid #bce8fa38; border-radius:12px; background:#101b2d; color:var(--shell-text); box-shadow:none; font:400 16px/1.5 Roboto,'Segoe UI',sans-serif; }
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),select,textarea):not(:where(.CodeMirror *)) { width:100%; min-height:48px; padding:12px 14px; padding-left:var(--field-leading,14px); border:1px solid var(--shell-field-line); border-radius:12px; background:var(--shell-field); color:var(--shell-text); box-shadow:none; font:400 16px/1.5 Roboto,'Segoe UI',sans-serif; }
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) :is([type=checkbox],[type=radio]) { accent-color:var(--shell-accent); }
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) label { display:block; margin-bottom:8px; color:var(--shell-muted); font-size:13px; text-transform:none; letter-spacing:0; }
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-form-fields > * { min-width:0; margin-bottom:22px; }
@@ -138,16 +138,16 @@ html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action { min-width
 html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action :is(span,strong) { color:inherit; }
 html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action strong { font-size:15px; }
 html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action small { font-size:12px; line-height:1.5; white-space:normal; color:var(--shell-muted); }
-html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action > i { background:#bce8fa0c; color:var(--shell-accent); border:1px solid var(--shell-line); }
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action > i { background:var(--shell-tint); color:var(--shell-accent); border:1px solid var(--shell-line); }
 html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary { background:var(--shell-accent); border-color:#d9f3ff60; }
-html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary :is(span,strong,small,b,i) { color:#102136; }
-html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary :is(b,i) { border-color:#10213630; background:#1021360a; }
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary :is(span,strong,small,b,i) { color:var(--shell-on-accent); }
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary :is(b,i) { border-color:currentColor; background:none; }
 html.lup-backend-ui .lup-table-scroll { width:100%; min-width:0; max-width:100%; overflow-x:auto; overflow-y:visible; overscroll-behavior-x:contain; overscroll-behavior-y:auto; border-radius:16px; }
 html.lup-backend-ui #content-wrap dl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:10px 16px; }
 html.lup-backend-ui #content-wrap :is(dt,dd) { min-width:0; margin:0; white-space:normal; overflow-wrap:anywhere; }
 html.lup-backend-ui .lup-location-status { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:16px; margin:0 0 20px; border:1px solid var(--shell-line); border-radius:16px; background:var(--shell-panel); color:var(--shell-text); font-size:14px; }
 html.lup-backend-ui .lup-location-status span { flex:1 1 240px; }
-html.lup-backend-ui :is(.gdt-error,.alert-danger) { color:#ffcad3; background:#522a3b80; border-color:#ed829842; }
+html.lup-backend-ui :is(.gdt-error,.gdo-error,.alert-danger) { color:#ffcad3; background:#522a3b80; border-color:#ed829842; }
 @media(max-width:600px) {
  html.lup-backend-ui body.lup-backend #content-wrap .lup-section-nav .gdt-link { flex:1 1 120px; }
  html.lup-backend-ui #content-wrap dl { grid-template-columns:minmax(0,1fr); }
@@ -169,7 +169,7 @@ html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form)
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-form-actions { padding:8px 0 0; }
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-submit { display:block; min-height:0; padding:0; border:0; background:none; box-shadow:none; }
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-submit::before,html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-submit::after { display:none; }
-html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-submit input { width:100%; padding:12px 18px; border:1px solid #d9f3ff60; border-radius:12px; background:var(--shell-accent); color:#102136; font-size:14px; font-weight:600; text-align:center; }
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-submit input { width:100%; padding:12px 18px; border:1px solid #d9f3ff60; border-radius:12px; background:var(--shell-accent); color:var(--shell-on-accent); font-size:14px; font-weight:600; text-align:center; }
 @media(max-width:600px) { html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) { padding:24px 20px; } }
 
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-form-inner { padding:0; }
@@ -470,16 +470,16 @@ html.lup-backend-ui body.lup-backend #content-wrap .gdo-logs .gdo-logs-files {fl
 html.lup-backend-ui body.lup-backend #content-wrap .lup-statistics-heading {margin-bottom:28px;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-statistics-heading h1 {font-size:clamp(28px,4vw,38px);font-weight:500;margin-bottom:12px;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics {display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,2fr);gap:24px;align-items:start;margin-top:24px;}
-html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics > .statistics-room {width:auto;float:none;padding:26px;border:1px solid #bce8fa30;border-radius:24px;background:linear-gradient(145deg,#bce8fa10,#10213690);box-shadow:inset 0 1px 0 #ffffff25;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics > .statistics-room {width:auto;float:none;padding:26px;border:1px solid #bce8fa30;border-radius:24px;background:var(--shell-glass);box-shadow:inset 0 1px 0 #ffffff25;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .statistics-room h2 {font-size:26px;overflow-wrap:anywhere;}
-html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .statistics-room a {display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:10px 14px;margin:10px 0;border:1px solid #bce8fa26;border-radius:12px;background:#bce8fa09;color:#d7edf9;text-decoration:none;overflow-wrap:anywhere;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .statistics-room a {display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:10px 14px;margin:10px 0;border:1px solid #bce8fa26;border-radius:12px;background:#bce8fa09;color:var(--shell-text);text-decoration:none;overflow-wrap:anywhere;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics > .grapics {width:auto;min-width:0;float:none;padding:24px;border:1px solid #bce8fa26;border-radius:24px;background:#c5efff06;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .grapics > h2 {font-size:21px;margin:0 0 20px;}
-html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics :is(select,input[type=date]) {max-width:100%;min-height:46px;padding:10px 14px;border:1px solid #bce8fa40;border-radius:12px;background:#102136;color:#e7f6ff;color-scheme:dark;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics :is(select,input[type=date]) {max-width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--shell-field-line);border-radius:12px;background:var(--shell-field);color:var(--shell-text);color-scheme:inherit;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .lup-graph-custom-date[hidden] {display:none;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .lup-room-graph-container {display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .lup-room-graph-container > div {width:auto;float:none;min-width:0;padding:0;}
-html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .lup-room-graph-container h3 {font-size:15px;font-weight:500;color:#bce8fa;margin:0 0 12px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .lup-room-graph-container h3 {font-size:15px;font-weight:500;color:var(--shell-accent);margin:0 0 12px;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .gdt-graph-select {padding:0;margin:0;border:0;background:none;box-shadow:none;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .gdo-jpgraph {max-width:100%;overflow-x:auto;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics .gdo-jpgraph img {display:block;max-width:100%;height:auto;border-radius:12px;background:#fff;}
@@ -494,17 +494,17 @@ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-statistics {padding
 /* Team navigation: five destinations, one consistent mobile-first control. */
 html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav {
  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;margin:0 0 24px;padding:7px;
- border:1px solid #bce8fa30;border-radius:22px;background:linear-gradient(140deg,#bce8fa14,#15344990);box-shadow:inset 0 1px 0 #e5f8ff24;
+ border:1px solid var(--shell-line);border-radius:22px;background:var(--shell-glass);box-shadow:var(--shell-highlight);
 }
 html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a {
  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;grid-column:span 2;gap:8px;min-width:0;min-height:76px;
- margin:0;padding:10px 3px;border:1px solid transparent;border-radius:15px;background:transparent;color:#a9c0d2;font:500 12px/1.3 Roboto,'Segoe UI',sans-serif;white-space:normal;text-align:center;overflow:visible;transform:none;
+ margin:0;padding:10px 3px;border:1px solid transparent;border-radius:15px;background:transparent;color:var(--shell-muted);font:500 12px/1.3 Roboto,'Segoe UI',sans-serif;white-space:normal;text-align:center;overflow:visible;transform:none;
 }
 html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a:nth-last-child(-n+2) {grid-column:span 3;}
-html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a > i {display:block;width:24px;font-size:20px;color:#97c8de;text-align:center;}
-html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a:is(:hover,[aria-current=page]) {color:#f1fbff;background:#bce8fa13;border-color:#bce8fa30;}
-html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a[aria-current=page] {box-shadow:inset 0 -2px 0 #aee7ff;}
-html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a[aria-current=page] > i {color:#c4efff;filter:drop-shadow(0 0 5px #7bd4ff50);}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a > i {display:block;width:24px;font-size:20px;color:var(--shell-muted);text-align:center;}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a:is(:hover,[aria-current=page]) {color:var(--shell-text);background:var(--shell-tint);border-color:var(--shell-line);}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a[aria-current=page] {box-shadow:inset 0 -2px 0 var(--shell-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a[aria-current=page] > i {color:var(--shell-accent);}
 html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a:focus-visible {outline:2px solid #c4efff;outline-offset:2px;}
 @media(min-width:701px) {
  html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav {grid-template-columns:repeat(5,minmax(0,1fr));}
@@ -531,13 +531,11 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-gallery-page .gdt-li-acti
 html.lup-backend-ui body.lup-backend #content-wrap.lup-gallery-page .gdo-gallery-image img:not(.gdo-avatar img) {display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;border-radius:14px;}
 @media(max-width:600px){html.lup-backend-ui body.lup-backend #content-wrap.lup-gallery-page .gdt-list {grid-template-columns:minmax(0,1fr);}}
 
-/* Login shares the app glass material; preserve the original form controls. */
-html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:has(input[name="login"]) {max-width:460px;margin:0 auto;padding:24px;border:1px solid #d8f3ff30;border-radius:28px;background:radial-gradient(ellipse at 0 60%,#307e9d24,transparent 70%),linear-gradient(150deg,#15243bf5,#101a2bf5);box-shadow:inset 1px 1px 1px #f5fdff38,inset -1px -1px 1px #c8eafc12,0 18px 48px #030c1b38;}
-html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:has(input[name="login"]) .card-title {font-size:26px;line-height:1.2;color:#edf7ff;}
-html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:has(input[name="login"]) :is(input[name="login"],input[name="password"],select) {border:1px solid #c9edff30;border-radius:15px;background:#d1f0ff06;color:#edf7ff;min-height:48px;box-shadow:inset 0 1px 0 #f5fdff12;}
-html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:has(input[name="login"]) input:focus {border-color:#bce8fa99;box-shadow:0 0 0 3px #9ddcff14;}
-html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:has(input[name="login"]) input[type="submit"] {min-height:48px;border:1px solid #d8f3ff70;border-radius:15px;background:linear-gradient(145deg,#e5f6ff,#a3d4ed);color:#153951;box-shadow:inset 0 1px 0 #fffc;font-size:15px;font-weight:600;}
-@media(max-width:380px) {html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:has(input[name="login"]) {padding:18px;}}
+/* Keep the recovery fields clear of the legacy direct-child input styles. */
+html.lup-backend-ui body.lup-backend #content-wrap:has(> .lup-recovery) {flex-direction:column;}
+html.lup-backend-ui body.lup-backend #content-wrap > .lup-recovery {width:min(100%,460px);min-width:0;margin-inline:auto;}
+html.lup-backend-ui #content-wrap .lup-recovery .gdo-captcha-img {max-width:100%;height:auto;}
+html.lup-backend-ui body.lup-backend #content-wrap #lup-bind-ip-help {display:block;color:var(--shell-muted);font-size:14px;line-height:1.55;}
 
 /* Compact order overview on phones: actions first, no oversized empty hero. */
 @media(max-width:700px) {
@@ -590,18 +588,18 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page > .card {paddi
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav {display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0;box-shadow:none;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav :is(.gdt-container,.gdt-menu,.gdt-bar) {display:contents;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav .gdt-link {margin:0;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav a {padding:10px 14px;min-height:46px;border:1px solid #c5efff28;border-radius:13px;background:#d9f6ff05;color:#d7e8f5;font-size:13px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav a:is(:hover,[aria-current=page]) {border-color:#bce8fa66;background:#bce8fa14;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav a {padding:10px 14px;min-height:46px;border:1px solid #c5efff28;border-radius:13px;background:#d9f6ff05;color:var(--shell-text);font-size:13px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav a:is(:hover,[aria-current=page]) {border-color:#bce8fa66;background:var(--shell-tint);}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .gdt-table {padding:0;background:none;border:0;box-shadow:none;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .gdo-table-caption h3 {font-size:26px;margin:12px 0 20px;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-table-scroll {max-width:100%;overflow:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;border:1px solid #d8f3ff30;border-radius:20px;background:#bce8fa04;scrollbar-width:thin;scrollbar-color:#a9dfff55 transparent;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table {width:100%;margin:0;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table :is(th,td) {padding:13px 16px;vertical-align:middle;border-color:#bce8fa14;background:transparent;color:#d7e8f5;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table :is(th,td) {padding:13px 16px;vertical-align:middle;border-color:var(--shell-tint);background:transparent;color:var(--shell-text);}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table thead {background:#bce8fa08;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table tbody tr:hover {background:#bce8fa07;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table :is(input,select) {min-height:40px;max-width:160px;border:1px solid #bce8fa30;border-radius:10px;background:#14263b;color:#edf7ff;padding:8px;font-size:13px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table a {color:#bce8fa;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page :is(a,button,input,select):focus-visible {outline:2px solid #bce8fa;outline-offset:2px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table :is(input,select) {min-height:40px;max-width:160px;border:1px solid var(--shell-field-line);border-radius:10px;background:var(--shell-field);color:var(--shell-text);padding:8px;font-size:13px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-data-table a {color:var(--shell-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page :is(a,button,input,select):focus-visible {outline:2px solid var(--shell-accent);outline-offset:2px;}
 @media(max-width:700px) {
  html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page {padding:24px 16px 40px;}
  html.lup-backend-ui body.lup-backend #content-wrap.lup-admin-page .lup-section-nav .gdt-link {flex:1 1 110px;min-width:0;}
@@ -667,7 +665,6 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-credits-page button.lup-c
 html.lup-backend-ui body.lup-backend #content-wrap.lup-credits-page button.lup-credit-pack[aria-pressed=true]{background:#1d3247;border-color:#a8c0d3;box-shadow:none}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-credits-page .gdt-form:is(#form,.gdt-form),html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdo-operator-applications .gdt-form:is(#form,.gdt-form){background:#16283d;border-color:#36516b;box-shadow:none}
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdo-operator-applications .gdt-form:is(#form,.gdt-form) :is(input,textarea,select):not([type=submit]){background:#101b2d;color:#e5f1fa;border-color:#36516b}
-html.lup-backend-ui body.lup-backend #gdo_dsgvo_panel #gdo-dsgvo-accept-button,html.lup-backend-ui body.lup-backend #content-wrap :is(.btn-primary,button[type=submit],input[type=submit],.lup-admin-action-primary){background:#1d3247;border-color:#36516b;color:#e5f1fa;box-shadow:none}
 
 /* Credits: one focused journey, using the existing LinkUUp navy palette. */
 html.lup-backend-ui body.lup-credits-focused #page-content-wrapper > nav.navbar { display:none; }
@@ -762,3 +759,357 @@ html.lup-backend-ui #content-wrap .operator-preview-dialog button {flex:none;min
 html.lup-backend-ui body.lup-backend #content-wrap .operator-preview-dialog > p {margin:0;padding:12px 22px;font-size:11px;line-height:1.5;color:#91a9bf;border-top:1px solid #263e55;}
 body.operator-preview-open {overflow:hidden!important;}
 @media(max-width:680px) {.operator-benefits {grid-template-columns:1fr;gap:18px;}.operator-preview-choices {grid-template-columns:1fr;}.operator-preview-choice {min-height:88px;}.operator-preview-dialog > header {padding:14px 16px;}.operator-invitation {padding-top:0;}}
+
+/* Shared form states, including the compact sidebar time zone form. */
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) :is(input,textarea)::placeholder {
+ color:var(--shell-muted);opacity:1;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) :is(input,select,textarea):focus-visible:not(:where(.CodeMirror *)) {
+ outline:2px solid var(--shell-accent);outline-offset:2px;
+}
+html.lup-backend-ui body.lup-backend .gdt-form .gdt-required .gdo-icon i {color:var(--shell-danger);}
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form select option {background:var(--shell-field);color:var(--shell-text);}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-hub-mark {
+ background:var(--shell-tint);border-color:var(--shell-line);color:var(--shell-accent);box-shadow:none;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-hub-head small {color:var(--shell-muted);font-size:11px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action:not(.lup-admin-action-primary) b {color:var(--shell-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action:hover {border-color:var(--shell-accent);}
+html.lup-backend-ui[data-lup-theme="light"] :is(.gdt-error,.gdo-error,.alert-danger) {background:#fff1f4;color:var(--shell-danger);border-color:#f1beca;}
+html.lup-backend-ui #content-wrap .gdt-form .gdo-error {padding:8px 12px;line-height:1.5;overflow-wrap:anywhere;}
+html.lup-backend-ui body.lup-backend #content-wrap > .card:has(:is(.gdt-error,.gdo-error,.alert-danger)):has(+ .gdt-form:is(#form,.gdt-form)) {
+ max-width:680px;margin:0 auto 16px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap > .card:has(:is(.gdt-error,.gdo-error,.alert-danger)):has(+ .gdt-form.lup-signin:is(#form,.gdt-form)) {max-width:476px;}
+/* Keep the consent sentence and both links in the same line-wrapping context. */
+html.lup-backend-ui body.lup-backend #content-wrap > #form.gdt-form.gdt-form-compact .gdt-checkbox:has(select[name=tos]) label {
+ display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.6;
+}
+html.lup-backend-ui body.lup-backend #content-wrap > #form.gdt-form.gdt-form-compact .gdt-checkbox:has(select[name=tos]) label a {
+ display:inline;white-space:normal;overflow-wrap:anywhere;
+}
+html.lup-backend-ui[data-lup-theme="light"] #content-wrap :is(.editormd-menu a,.editormd-preview,.editormd-preview-container,.gdt-card-fields label) {color:var(--shell-text);}
+/* The legacy compact form uses two IDs and a separate WebKit text fill. */
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .card-title {color:var(--shell-text);}
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) .gdt-form-actions .gdt-button a {color:var(--shell-accent);background:var(--shell-tint);}
+html.lup-backend-ui body.lup-backend #content-wrap :is(input,textarea,select,option):not(:where(.CodeMirror *)),
+html.lup-backend-ui body.lup-backend #content-wrap :is(input,textarea)::placeholder {
+ -webkit-text-fill-color:currentColor;caret-color:currentColor;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) :is(input.form-control,textarea,select):-webkit-autofill {
+ -webkit-text-fill-color:var(--shell-text);caret-color:var(--shell-text);box-shadow:inset 0 0 0 1000px var(--shell-field);
+}
+/* The small-screen layout in lup.css uses two IDs via :has(). */
+html.lup-backend-ui body.lup-backend #content-wrap > #form.gdt-form.gdt-form-compact {
+ background:var(--shell-glass);border-color:var(--shell-line);box-shadow:var(--shell-highlight);
+}
+html.lup-backend-ui body.lup-backend #content-wrap > #form.gdt-form.gdt-form-compact .gdt-submit input[type=submit] {
+ background:var(--shell-accent);color:var(--shell-on-accent);padding-inline:16px;font-size:15px;
+}
+
+/* Daylight surfaces for the specialised panels that still carry navy fills. */
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap :is(
+ .lup-order-filters,.lup-orders-empty,.lup-person-card > .card-header,.lup-person-section,.gdo-logs-files,
+ .lup-settings-nav,.lup-settings-mark,.lup-settings-picker select,.lup-credits-hero,.lup-credits-wallet,
+ .lup-credits-order,.operator-preview-choice,.gdo-operator-applications,.gdo-operator-applications article
+) {background:var(--shell-glass);color:var(--shell-text);border-color:var(--shell-line);color-scheme:light;}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap :is(.lup-settings-section,.gdo-operator-applications) .gdt-form:is(#form,.gdt-form),
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap.lup-credits-page .gdt-form:is(#form,.gdt-form) {
+ background:var(--shell-panel);border-color:var(--shell-line);
+}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) label {color:var(--shell-muted);}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap .gdt-form:is(#form,.gdt-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),select,textarea):not(:where(.CodeMirror *)),
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap .lup-order-filter :is(input,select) {
+ color-scheme:light;background:var(--shell-field);border-color:var(--shell-field-line);color:var(--shell-text);
+}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap :is(
+ .lup-settings-eyebrow,.lup-settings-tab i,.lup-credits-eyebrow,.lup-credits-intro p,.lup-credit-use p,.lup-credit-status,.lup-credit-roadmap-note,
+ .lup-credits-help details p,.lup-credits-wallet small,.lup-credits-wallet > span,.lup-credit-quote > span,.lup-orders-kicker,.lup-orders-hero p,
+ .lup-orders-count h3,.lup-order-filter label,.lup-person-section summary,.lup-person-fact > label,.lup-person-fact > .gdt-card-label,
+ .lup-person-card .card-header .card-subtitle h5,.gdo-logs label,.operator-kicker,.operator-entry-intro,.operator-preview-choice small,
+ .operator-preview-note,.gdo-operator-applications article p,.gdo-operator-applications dl
+) {color:var(--shell-muted);}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap :is(
+ .lup-credits-intro h1,.lup-credits-wallet strong,.lup-credit-quote output,.lup-credit-use h3,.lup-credits-help summary,
+ .lup-order-filters summary,.lup-order-filter legend,.lup-order-filter-actions button,.lup-person-fact > span,
+ .lup-person-fact > .gdt-card-message,.gdo-logs-files a,.gdt-tabs .nav-link,.gdt-tabs .nav-link.active,
+ .operator-application-entry > h2
+) {color:var(--shell-text);}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap :is(.lup-section-nav a,.lup-settings-tab[aria-pressed=true],.lup-settings-tab[aria-pressed=true] i,.lup-order-filter-actions a,.operator-preview-choice > svg) {
+ background:var(--shell-tint);color:var(--shell-accent);border-color:var(--shell-line);text-shadow:none;
+}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap .lup-section-nav a[aria-current=page] {border-color:var(--shell-accent);}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap.lup-credits-page .gdt-form:is(#form,.gdt-form) .lup-credit-price-note {color:var(--shell-muted);}
+html.lup-backend-ui[data-lup-theme=light] .operator-preview-dialog {background:var(--shell-panel);color:var(--shell-text);border-color:var(--shell-line);}
+html.lup-backend-ui[data-lup-theme=light] .operator-preview-dialog :is(header small,p) {color:var(--shell-muted);}
+html.lup-backend-ui[data-lup-theme=light] .operator-preview-dialog button {color:var(--shell-accent);background:var(--shell-tint);border-color:var(--shell-line);}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap .editormd .CodeMirror {background:var(--shell-field);color:var(--shell-text);}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap .editormd .CodeMirror-cursor {border-color:var(--shell-accent);}
+
+/* Sign-in. Keep the framework form intact and use its native controls. */
+html.lup-backend-ui body.lup-backend #content-wrap:has(> .lup-signin) {
+ padding-block:clamp(18px,4vh,46px) 28px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap > #form.gdt-form.lup-signin {
+ --ridge:#42628a;--city:#2b4668;--shore:#172d47;--bridge:#1a3551;
+ --windows:#9bc6e3;--pin:#d1f2ff;--dawn:linear-gradient(165deg,#172e4a,#345c89 65%,#8bb2d0);
+ --inset:clamp(18px,5vw,32px);
+ width:min(100%,476px);margin:0 auto;padding:0;border:1px solid var(--shell-line);
+ border-radius:24px;background:#16283e;box-shadow:0 20px 58px #06112440;
+}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap > #form.gdt-form.lup-signin {
+ --ridge:#aed1e4;--city:#7ca9c6;--shore:#5686a7;--bridge:#5482a4;
+ --windows:#daf2ff;--pin:#165677;--dawn:linear-gradient(155deg,#b4dbf5,#e2f5ff 75%,#fff2dc);
+ background:#fff;box-shadow:0 16px 46px #2c507915;
+}
+html.lup-backend-ui #content-wrap .lup-signin-sky {
+ aspect-ratio:480/92;min-height:62px;max-height:92px;border-radius:23px 23px 0 0;overflow:hidden;
+ background:var(--dawn);pointer-events:none;
+}
+html.lup-backend-ui #content-wrap .lup-signin-sky svg {display:block;}
+html.lup-backend-ui[data-lup-theme=dark] .lup-signin-sky .lup-day,
+html.lup-backend-ui[data-lup-theme=light] .lup-signin-sky .lup-night {display:none;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin > form {
+ width:100%;margin:0;padding:22px var(--inset) 12px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .card-header {padding:0 0 20px;margin:0;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .card-title {
+ font:500 clamp(23px,6vw,27px)/1.22 Ubuntu,'Segoe UI',sans-serif;letter-spacing:-.04em;margin:0;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-fields > .gdt-container {
+ padding:0;margin:0 0 16px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .form-label {margin:0;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .form-label label {
+ margin:0 0 7px;font:500 14px/1.45 Ubuntu,'Segoe UI',sans-serif;color:var(--shell-text);
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-required .gdo-icon i {font-size:10px;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .inner-form-input > .gdo-icon {
+ display:flex;align-items:center;width:20px;left:15px;pointer-events:none;color:var(--shell-muted);
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .inner-form-input:focus-within > .gdo-icon {color:var(--shell-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .inner-form-input :is(input.form-control,select.form-select) {
+ min-height:48px;border-radius:13px;font-size:16px;box-shadow:none;padding:10px 14px 10px 46px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .inner-form-input :is(input.form-control,select.form-select):focus {
+ outline:2px solid var(--shell-accent);outline-offset:1px;border-color:var(--shell-accent);box-shadow:0 0 0 5px var(--shell-tint);
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-container:has(select[name=bind_ip]) {
+ display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;padding-top:1px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-checkbox .form-label {
+ display:flex;align-items:center;gap:8px;min-width:0;width:auto;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-checkbox .form-label .gdo-icon {
+ position:static;display:flex;flex:none;width:19px;color:var(--shell-accent);
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-checkbox label {margin:0;font-size:13px;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .inner-form-input:has(select[name=bind_ip]) {
+ position:relative;flex:0 0 94px;width:94px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .inner-form-input select.form-select[name=bind_ip] {
+ appearance:none;padding:8px 26px 8px 13px;min-height:44px;font-size:15px;cursor:pointer;background-image:none;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .inner-form-input:has(select[name=bind_ip])::after {
+ content:"";position:absolute;top:50%;right:15px;width:8px;height:8px;pointer-events:none;
+ border:solid var(--shell-muted);border-width:0 1.7px 1.7px 0;transform:translateY(-70%) rotate(45deg);
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-paragraph:has(#lup-bind-ip-help) {margin:7px 0 20px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-signin #lup-bind-ip-help {font-size:13px;line-height:1.55;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-actions {padding:0;margin:0;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-actions .gdt-container {gap:8px;padding:0;margin:0;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-submit {position:relative;margin:0;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-submit input[type=submit] {
+ min-height:50px;border-radius:14px;cursor:pointer;font:500 16px/1.35 Ubuntu,'Segoe UI',sans-serif;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-submit svg {
+ position:absolute;top:50%;right:18px;transform:translateY(-50%);pointer-events:none;color:var(--shell-on-accent);
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-actions :is(.gdt-button,.gdt-link) {
+ flex:1 1 133px;margin:0;padding:0;border:0;box-shadow:none;background:none;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-actions :is(.gdt-button,.gdt-link) a {
+ margin:0;padding:6px 0;border:0;box-shadow:none;background:none;text-decoration:none;
+ color:var(--shell-accent);font:500 13px/1.45 Ubuntu,'Segoe UI',sans-serif;gap:6px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-link .gdo-icon {display:flex;color:inherit;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-link svg {width:16px;height:16px;}
+html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-actions :is(.gdt-button,.gdt-link) a:hover {text-decoration:underline;}
+@media(prefers-reduced-motion:no-preference) {
+ html.lup-backend-ui #content-wrap .lup-signin .gdt-submit svg {transition:transform 180ms ease-out;}
+ html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-submit:is(:hover,:focus-within) svg {transform:translate(3px,-50%);}
+}
+
+html.lup-backend-ui body.lup-backend #content-wrap #form.lup-signin .inner-form-input svg {color:var(--shell-muted);}
+html.lup-backend-ui body.lup-backend #content-wrap #form.lup-signin :is(.form-label,.inner-form-input:focus-within) svg {color:var(--shell-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap #form.lup-signin .gdt-form-fields > div:has(> input[type=hidden]):not(.gdt-container) {margin:0;}
+@media(max-width:365px) {
+ html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-actions .gdt-container {gap:0;}
+ html.lup-backend-ui body.lup-backend #content-wrap #form.gdt-form.lup-signin .gdt-form-actions .gdt-submit {margin-bottom:5px;}
+}
+
+/* The team workspace and the two entry points for creating a location. */
+html.lup-backend-ui body.lup-backend #content-wrap {
+ --scene-map:#254969;--scene-light:#427da2;--scene-shadow:#102542;
+ --scene-window:#a7d6ff;--scene-roof:#81b8df;--scene-edge:#83bad972;--scene-trail:#90ecd9;
+}
+html.lup-backend-ui[data-lup-theme=light] #content-wrap {
+ --scene-map:#c7e4f6;--scene-light:#639bbf;--scene-shadow:#204868;
+ --scene-window:#dcf4ff;--scene-roof:#9bc6df;--scene-edge:#40789d70;--scene-trail:#38bca8;
+}
+html.lup-backend-ui body.lup-backend #content-wrap:has(.lup-admin-nav) {max-width:1070px;padding-top:24px;}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav {
+ border:0;border-bottom:1px solid var(--shell-line);border-radius:0;background:none;box-shadow:none;
+ padding:0 0 10px;margin-bottom:20px;gap:6px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a {border-radius:13px;min-height:50px;gap:7px;}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a > i {font-size:17px;}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a > span {color:inherit;}
+html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a[aria-current=page] {
+ color:var(--shell-accent);background:var(--shell-tint);border-color:var(--shell-line);box-shadow:none;
+}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub,.lup-room-composer,.gdo-operator-applications.operator-application-entry) {
+ width:100%;margin:0 auto 24px;padding:0;overflow:visible;background:none;box-shadow:none;border:0;border-radius:0;
+}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub-head,.lup-room-composer-head,.operator-invitation) {
+ position:relative;display:block;isolation:isolate;overflow:hidden;padding:32px 40% 32px 32px;
+ margin:0;min-height:216px;border:1px solid var(--shell-line);border-radius:24px;
+ background:radial-gradient(ellipse at 86% 38%,var(--shell-glow),transparent 51%),var(--shell-glass);
+ box-shadow:var(--shell-highlight);
+}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub-mark,.lup-room-composer-mark),
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-head::before,html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-head::after {display:none;}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub-head,.lup-room-composer-head,.operator-invitation) :is(small,.operator-kicker) {
+ display:block;color:var(--shell-accent);letter-spacing:.13em;font:500 11px/1.5 Ubuntu,'Segoe UI',sans-serif;margin:0 0 10px;
+}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub-head,.lup-room-composer-head,.operator-invitation) h1 {
+ margin:0 0 12px;color:var(--shell-text);font-size:clamp(28px,3.8vw,42px);line-height:1.13;
+ letter-spacing:-.04em;text-wrap:balance;
+}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub-head,.lup-room-composer-head,.operator-invitation) p {
+ margin:0;color:var(--shell-muted);font-size:15px;line-height:1.55;max-width:50ch;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood {
+ pointer-events:none;position:absolute;inset:0 1.8% 0 auto;z-index:0;display:grid;place-items:center;
+ width:37%;max-width:365px;margin:0;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood svg {display:block;width:100%;height:auto;overflow:visible;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-actions {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;padding:0 6px;margin:20px 0;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action {
+ min-height:92px;gap:15px;padding:14px 12px;margin:0;box-shadow:none;
+ border:0;border-bottom:1px solid var(--shell-line);border-radius:0;background:none;color:var(--shell-text);
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action strong {font-size:16px;line-height:1.35;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action small {white-space:normal;overflow:visible;text-overflow:clip;font-size:13px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action > i {
+ width:42px;height:42px;flex:0 0 42px;font-size:18px;border:0;border-radius:14px;
+ color:var(--shell-accent);background:var(--shell-tint);
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary {
+ grid-column:1/-1;min-height:78px;margin:0 -6px 6px;padding:14px 20px;
+ border:0;border-radius:18px;color:var(--shell-on-accent);background:var(--shell-accent);
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary > i {background:#0d1d3514;color:var(--shell-on-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary b {
+ display:block;flex:none;width:11px;height:11px;padding:0;margin:0 5px 0 auto;border:solid currentColor;
+ border-width:2px 2px 0 0;border-radius:0;background:none;transform:rotate(45deg);font-size:0;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action:not(.lup-admin-action-primary):is(:hover,:focus-visible) {
+ color:var(--shell-accent);background:var(--shell-tint);border-color:var(--shell-accent);
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary:is(:hover,:focus-visible) {box-shadow:0 6px 20px var(--shell-glow);}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-guide {
+ display:flex;align-items:center;justify-content:center;gap:10px 24px;padding:20px 0;margin:0;border:0;counter-reset:step;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-guide span {
+ padding:0;gap:8px;color:var(--shell-muted);background:none;border:0;font:500 13px/1.4 Ubuntu,sans-serif;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-guide span::before {
+ counter-increment:step;content:counter(step);display:grid;place-items:center;flex:none;width:24px;height:24px;
+ background:var(--shell-tint);color:var(--shell-accent);font-size:12px;border-radius:50%;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-guide span:first-child::before {background:var(--shell-accent);color:var(--shell-on-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-guide i {display:none;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form {max-width:680px;margin:auto;padding:0;min-width:0;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-form:is(#form,.gdt-form) {
+ width:100%;min-width:0;padding:24px;background:var(--shell-glass);overflow:visible;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form form {display:block;margin:0;min-width:0;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form :is(.gdt-container,.gdt-form-inner,.gdt-form-fields) {
+ min-width:0;width:100%;max-width:100%;padding:0;background:none;color:var(--shell-text);
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-form-text.card-header {display:none;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form :is(.gdt-submit,button[name=create]) {
+ min-width:0;max-width:100%;min-height:0;margin:0;transform:none;filter:none;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form :is(.gdt-submit,button[name=create])::after {content:none;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-submit > input[type=submit],
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form button[name=create] {
+ position:static;inset:auto;display:block;width:100%;height:auto;min-height:48px;padding:12px 16px;
+ font-size:16px;color:var(--shell-on-accent);background:var(--shell-accent);text-align:center;box-shadow:none;
+}
+@media(max-width:700px) {
+ html.lup-backend-ui body.lup-backend #content-wrap:has(.lup-admin-nav) {padding-top:14px;}
+ html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav {gap:4px;margin-bottom:15px;}
+ html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a {min-height:56px;gap:5px;font-size:12px;padding:7px 2px;}
+ html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub-head,.lup-room-composer-head,.operator-invitation) {
+  padding:20px 20px 128px;border-radius:20px;min-height:0;
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood {inset:auto 0 0;width:100%;max-width:none;height:125px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood svg {width:218px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-actions {grid-template-columns:minmax(0,1fr);margin:14px 0;padding:0;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action {padding:14px 6px;min-height:82px;gap:12px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary {margin:0;padding:14px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-guide {display:grid;justify-content:start;padding:16px 8px;gap:7px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-form:is(#form,.gdt-form) {padding:18px 16px;}
+}
+
+
+/* Operator introduction and preview share the workspace palette. */
+html.lup-backend-ui body.lup-backend #content-wrap .gdo-operator-applications.operator-application-entry,
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry .operator-benefits article {background:none;border:0;box-shadow:none;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-invitation a.operator-start {margin-top:20px;background:var(--shell-accent);color:var(--shell-on-accent);border:0;border-radius:14px;font-weight:650;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-invitation a.operator-start span {color:inherit;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry .operator-benefits article {padding:0 0 0 16px;border-inline-start:2px solid var(--shell-line);border-radius:0;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry :is(.operator-showcase,.operator-process,.operator-preview-dialog,.operator-preview-dialog > header,.operator-preview-dialog > p) {border-color:var(--shell-line);}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry a.operator-preview-choice {background:var(--shell-glass);border-color:var(--shell-line);border-radius:18px;color:var(--shell-text);}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry a.operator-preview-choice:is(:hover,:focus-visible) {border-color:var(--shell-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry .operator-preview-dialog {inset:0;margin:auto;background:var(--shell-panel);color:var(--shell-text);max-width:calc(100vw - 24px);overflow-wrap:anywhere;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-preview-dialog::backdrop {background:#06152bd9;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-preview-dialog > header button {background:var(--shell-tint);color:var(--shell-accent);border-color:var(--shell-line);border-radius:50%;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry .operator-preview-dialog :is(header small,p) {color:var(--shell-muted);}
+html.lup-backend-ui body.lup-backend #content-wrap #operator-application-form {scroll-margin-top:24px;}
+html.lup-backend-ui body.lup-backend #content-wrap .operator-application-entry.gdo-operator-applications .gdt-form:is(#form,.gdt-form) {padding:clamp(16px,3vw,32px);border:1px solid var(--shell-line);background:var(--shell-glass);border-radius:20px;}
+
+/* Keep one surface per settings panel, including nested GDO accordions. */
+html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-section :is(.accordion-item,.accordion-collapse,.accordion-body) {background:none;border:0;box-shadow:none;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-section .gdt-form:is(#form,.gdt-form),
+html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings nav.lup-settings-nav {background:var(--shell-glass);border-color:var(--shell-line);box-shadow:var(--shell-highlight);}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-nav button[aria-pressed=true] {background:var(--shell-tint);color:var(--shell-accent);box-shadow:inset 3px 0 var(--shell-accent);}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-section .gdt-submit input[type=submit] {background:var(--shell-accent);color:var(--shell-on-accent);border-color:transparent;}
+
+html.lup-backend-ui body.lup-backend #content-wrap .gdt-table .gdo-table-caption {background:none;color:var(--shell-text);border:none;padding-block:12px 16px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll {scrollbar-color:var(--shell-field-line) var(--shell-bg);border-radius:16px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll .lup-data-table :is(td,th) {border-color:var(--shell-line);padding:14px 16px;}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll .lup-data-table tbody tr:is(:hover,:focus-within) td {background:var(--shell-tint);}
+html.lup-backend-ui body.lup-backend :is(.alert.alert-success,.gdo-success,.gdt-success,.alert.alert-danger,.alert.alert-warning,.gdo-error,.gdt-error) {
+ color:var(--shell-danger);background:var(--shell-warning-bg);border:0;border-inline-start:3px solid currentColor;
+ padding:14px 18px;border-radius:4px 14px 14px 4px;line-height:1.55;overflow-wrap:anywhere;max-width:100%;
+}
+html.lup-backend-ui body.lup-backend :is(.alert.alert-success,.gdo-success,.gdt-success) {color:var(--shell-success);background:var(--shell-success-bg);}
+html.lup-backend-ui body.lup-backend .lup-location-status {flex-wrap:wrap;overflow-wrap:anywhere;max-width:100%;}
+html.lup-backend-ui body.lup-backend .lup-location-status span {min-width:0;}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-table-scroll,.operator-preview-choice,.operator-start,.operator-preview-dialog button,.lup-settings-nav button):focus-visible {
+ outline:3px solid var(--shell-accent);outline-offset:3px;
+}
+@media (prefers-reduced-motion:no-preference) {
+ html.lup-backend-ui:has(.operator-invitation) {scroll-behavior:smooth;}
+ html.lup-backend-ui body.lup-backend #content-wrap :is(.operator-preview-choice,.lup-settings-nav button,.lup-data-table td) {transition:background-color var(--shell-speed),border-color var(--shell-speed),color var(--shell-speed);}
+ html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-neighbourhood svg,.operator-preview-dialog[open]) {animation:lup-workspace-in var(--shell-speed) ease-out;}
+}
+@keyframes lup-workspace-in {from {opacity:0;transform:translateY(4px);}}
+@media (prefers-reduced-motion:reduce) {
+ html.lup-backend-ui body.lup-backend {--shell-speed:0ms;}
+}

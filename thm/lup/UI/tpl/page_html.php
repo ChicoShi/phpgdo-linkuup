@@ -22,7 +22,9 @@ use GDO\UI\GDT_Page;
 
 /** @var $page GDT_Page * */
 $isCreditsView = $me instanceof \GDO\PaymentCredits\Method\OrderCredits;
-$prepareView = $isCreditsView || $me instanceof \GDO\Account\Method\AllSettings ||
+$prepareView = $isCreditsView || $me instanceof \GDO\Login\Method\Form ||
+    $me instanceof \GDO\Register\Method\Form || $me instanceof \GDO\Recovery\Method\Form ||
+    $me instanceof \GDO\Account\Method\AllSettings ||
     $me instanceof \GDO\Account\Method\Settings || $me instanceof \GDO\User\Method\Profile ||
     $me instanceof \GDO\LinkUUp\Method\OperatorApply;
 ?>
@@ -32,10 +34,22 @@ $prepareView = $isCreditsView || $me instanceof \GDO\Account\Method\AllSettings 
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title><?=$page->renderTitle()?></title>
+    <script>
+    // Keep the first paint in the saved mode, even on slow form pages.
+    (() => {
+        let theme = 'dark';
+        try {
+            if (localStorage.getItem('linkuup.backend.theme') === 'light') theme = 'light';
+        } catch {} // No storage: switching still works for the current page.
+        document.documentElement.dataset.lupTheme = theme;
+    })();
+    </script>
     <style>
-    html.lup-backend-ui,html.lup-backend-ui body {background:#101b2d;color:#e5f1fa;}
+    html.lup-backend-ui {--lup-loading-bg:#0d1d35;--lup-loading-text:#e5f1fa;}
+    html.lup-backend-ui[data-lup-theme="light"] {--lup-loading-bg:#f2f6fb;--lup-loading-text:#18314a;}
+    html.lup-backend-ui,html.lup-backend-ui body {background:var(--lup-loading-bg);color:var(--lup-loading-text);}
     html.lup-view-pending #wrapper,html.lup-view-pending body > footer,html.lup-view-pending #gdt-loading {visibility:hidden;}
-    html.lup-view-pending body::after {content:attr(data-view-loading);position:fixed;inset:0;display:grid;place-items:center;background:#101b2d;color:#91a9bf;font:14px Ubuntu,Arial,sans-serif;z-index:2000;}
+    html.lup-view-pending body::after {content:attr(data-view-loading);position:fixed;inset:0;display:grid;place-items:center;background:var(--lup-loading-bg);color:var(--lup-loading-text);font:14px Ubuntu,Arial,sans-serif;z-index:2000;}
     </style>
     <?php if ($prepareView): ?>
     <script>

@@ -47,7 +47,7 @@ final class Rooms extends MethodQueryTable
 			$room->gdoColumn('room_enabled'),
 			GDT_RoomEditID::make('room_id')->label('id'),
 			$room->gdoColumn('room_name'),
-			GDT_RoomFlyer::make('flyer')->label('room_flyer'),
+			...(GDO_User::current()->isStaff() ? [GDT_RoomFlyer::make('flyer')->label('room_flyer')] : []),
 			$room->gdoColumn('room_color'),
 			$room->gdoColumn('room_category'),
 			$room->gdoColumn('room_www'),

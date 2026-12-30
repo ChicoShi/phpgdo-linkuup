@@ -40,4 +40,21 @@ $first=Ordering::place($s,'guest',$request);
 Ordering::publication($s,'owner',false);check($s['menuPublished']&&!$s['orderingEnabled'],'pause retains published menu');
 check(Ordering::place($s,'guest',$request)['id']===$first['id'],'existing idempotent retry remains possible after pause');
 check(count($s['orders'])===1,'retry never creates second order');
+Ordering::publication($s, 'owner', true);
+$old = $s;
+try { Ordering::menuPublication($s,'guest',false); check(false,'owner only'); }
+catch (RuntimeException $e) { check($s===$old,'guest cannot change menu'); }
+Ordering::menuPublication($s,'owner',false);
+check(!$s['menuPublished'] && !$s['orderingEnabled'],'hiding the menu pauses new orders');
+check($s['orders']===$old['orders'],'existing orders remain unchanged');
+Ordering::transition($s,'owner',$first['id'],'accepted');
+try { Ordering::place($s,'second',$request); check(false,'new order after hiding'); }
+catch (RuntimeException $e) { check(count($s['orders'])===1,'no new order'); }
+$s['tablesReady']=false;
+Ordering::menuPublication($s,'owner',true);
+check($s['menuPublished'] && !$s['orderingEnabled'],'publish without taking orders');
+Ordering::menuPublication($s,'owner',false);
+$s['menuReady']=false;
+try { Ordering::menuPublication($s,'owner',true); check(false,'missing draft'); }
+catch (RuntimeException $e) { check(!$s['menuPublished'],'draft stays hidden'); }
 echo json_encode(['passed'=>$checks,'scope'=>'Fresh GPS validation and publication/pause domain rules; geometry callback stub, no HTTP or physical-presence proof']),PHP_EOL;

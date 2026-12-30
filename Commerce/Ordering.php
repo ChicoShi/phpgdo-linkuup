@@ -66,6 +66,17 @@ final class Ordering
         if ($state['venue']['owner']!==$user) throw new \RuntimeException('Keine Berechtigung für diese Location');
     }
 
+    /** Publishing a menu alone must never start taking orders. */
+    public static function menuPublication(array &$state, string $user, bool $enabled): void
+    {
+        self::operator($state, $user);
+        if ($enabled && (empty($state['menuReady']) || empty($state['menu']))) {
+            throw new \RuntimeException('Bitte zuerst die Karte einrichten.');
+        }
+        $state['menuPublished'] = $enabled;
+        if (!$enabled) $state['orderingEnabled'] = false;
+    }
+
     public static function publication(array &$state, string $user, bool $enabled): void
     {
         self::operator($state, $user);
@@ -107,7 +118,9 @@ final class Ordering
 
     public static function message(array &$state, string $user, string $id, string $text): void
     {
-        if (!trim($text) || strlen($text)>1000) throw new \InvalidArgumentException('Nachricht: 1 bis 1000 Zeichen');
+        // Match the browser's textarea maxlength (UTF-16 code units, not UTF-8 bytes).
+        if (!trim($text) || !mb_check_encoding($text, 'UTF-8') ||
+            strlen(mb_convert_encoding($text, 'UTF-16LE', 'UTF-8')) > 2000) throw new \InvalidArgumentException('Nachricht: 1 bis 1000 Zeichen');
         foreach($state['orders'] as &$o) {
             if($o['id']!==$id || $o['venue']!==$state['venue']['id']) continue;
             if($user!==$o['guest'] && $user!==$state['venue']['owner']) throw new \RuntimeException('Keine Berechtigung');

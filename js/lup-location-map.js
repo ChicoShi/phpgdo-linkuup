@@ -26,6 +26,21 @@
 	const sessionKey = 'lup-location-map-active-room';
 	let active = null;
 	let saveTimer = null;
+	let nextRoom = null;
+	window.addEventListener('beforeunload', (event) => {
+		if (active?.dirty || active?.saving) {
+			event.preventDefault();
+			event.returnValue = true;
+		}
+	});
+
+	function continueNavigation() {
+		if (!nextRoom || (active && (active.dirty || active.saving))) { return; }
+		const url = new URL(window.location.href);
+		url.searchParams.set('room', String(nextRoom));
+		nextRoom = null;
+		window.location.assign(url.toString());
+	}
 
 	function polygonPath(location) {
 		const ring = location.polygon && location.polygon.coordinates && location.polygon.coordinates[0];
@@ -129,6 +144,13 @@
 		setStatus('Bearbeitung aktiv.');
 	}
 
+	// Keep the same MVCArray so a relocation cannot drop the edit listeners.
+	function replacePath(polygon, points) {
+		const path = polygon.getPath();
+		path.clear();
+		points.forEach(point => path.push(new google.maps.LatLng(point.lat, point.lng)));
+	}
+
 	function relocateFromDoubleClick(event) {
 		if (!active || !event.latLng) { return; }
 		const path = active.polygon.getPath().getArray();
@@ -141,7 +163,7 @@
 		active.location.lng = lng;
 		active.marker.setPosition(event.latLng);
 		active.viewCircle.setCenter(event.latLng);
-		active.polygon.setPath(radiusPath(lat, lng, active.location.radius_km, 6));
+		replacePath(active.polygon, radiusPath(lat, lng, active.location.radius_km, 6));
 		markDirty();
 	}
 
@@ -160,12 +182,15 @@
 		const polygon = geoJSON(layer);
 		layer.saving = true;
 		let saved = false;
+		const request = new AbortController();
+		const timeout = setTimeout(() => request.abort(), 15000);
 		saveButton.disabled = true;
 		setStatus('Speichere Fläche …');
 		try {
 			const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 			const response = await fetch(config.saveUrl, {
 				method: 'POST',
+				signal: request.signal,
 				credentials: 'same-origin',
 				headers: {
 					'Content-Type': 'application/json',
@@ -180,6 +205,11 @@
 				}),
 			});
 			if (!response.ok) { throw new Error('HTTP ' + response.status); }
+			const result = await response.json();
+			const receipt = result && (result.data || result);
+			if (!receipt || receipt.ok !== true || Number(receipt.room_id) !== Number(layer.location.id)) {
+				throw new Error('Bestätigung für diese Location fehlt.');
+			}
 			saved = true;
 			layer.location.polygon = polygon;
 			layer.location.view_km = layer.viewCircle.getRadius() / 1000;
@@ -190,14 +220,22 @@
 			}
 		} catch (error) {
 			if (active === layer) {
+				nextRoom = null;
 				saveButton.disabled = false;
-				setStatus('Speichern fehlgeschlagen: ' + error.message);
+				setStatus(error.name === 'AbortError'
+					? 'Keine Bestätigung erhalten. Bitte die Fläche prüfen und erneut speichern.'
+					: 'Speichern fehlgeschlagen: ' + error.message);
 			}
 		} finally {
+			clearTimeout(timeout);
 			layer.saving = false;
-			if (saved && layer.dirty) {
+			if (active === layer) {
 				clearTimeout(saveTimer);
-				saveTimer = setTimeout(() => save(layer), 450);
+				if (saved && layer.dirty) {
+					saveTimer = setTimeout(() => save(layer), nextRoom ? 0 : 450);
+				} else if (saved) {
+					continueNavigation();
+				}
 			}
 		}
 	}
@@ -324,7 +362,7 @@
 			layer.location.needs_current_position = false;
 			layer.marker.setPosition({lat, lng});
 			layer.viewCircle.setCenter({lat, lng});
-			layer.polygon.setPath(radiusPath(lat, lng, layer.location.radius_km));
+			replacePath(layer.polygon, radiusPath(lat, lng, layer.location.radius_km));
 			map.setCenter({lat, lng});
 			map.setZoom(17);
 			markDirty();
@@ -333,10 +371,17 @@
 
 	roomSearch?.addEventListener('gdo-completion', (event) => {
 		const id = Number(event.detail?.id);
-		if (!id || id === Number(config.selectedRoom)) { return; }
-		const url = new URL(window.location.href);
-		url.searchParams.set('room', String(id));
-		window.location.assign(url.toString());
+		if (!Number.isSafeInteger(id) || id <= 0 || id === Number(active?.location.id ?? config.selectedRoom)) {
+			nextRoom = null;
+			return;
+		}
+		nextRoom = id;
+		if (active?.dirty || active?.saving) {
+			clearTimeout(saveTimer);
+			save(active);
+			return;
+		}
+		continueNavigation();
 	});
 	let selectedID = Number(config.selectedRoom) || Number(new URLSearchParams(window.location.search).get('room')) || null;
 	let rememberedID = null;

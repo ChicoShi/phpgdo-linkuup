@@ -3,7 +3,7 @@
 .lup-location-map-head small { color: #667085; font-weight: 700; letter-spacing: .08em; }
 .lup-location-map-head h1 { margin: .15rem 0; }
 .lup-location-map-head p { margin: 0; color: #667085; }
-.lup-location-map-status { color: #155eef; font-weight: 600; white-space: nowrap; }
+.lup-location-map-status { color: #155eef; font-weight: 600; white-space: normal; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
 .lup-location-map-picker { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
 .lup-location-map-picker label { color: #344054; font-weight: 700; }
 .lup-location-map-picker select { width: min(100%, 420px); padding: .65rem .75rem; border: 1px solid #98a2b3; border-radius: .45rem; background: #fff; }
@@ -12,9 +12,9 @@
 .lup-location-map-picker .gdo-autocomplete-container { display: block; width: 100%; }
 .lup-location-map-picker input[type="search"] { width: 100%; padding: .65rem .75rem; border: 1px solid #98a2b3; border-radius: .45rem; background: #fff; }
 .lup-location-map-layout { min-height: 70vh; border: 1px solid #d0d5dd; border-radius: .75rem; overflow: hidden; background: #fff; }
-.lup-location-map-canvas-wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 70vh; }
+.lup-location-map-canvas-wrap { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; min-height: 70vh; }
 .lup-location-map-canvas { min-height: 60vh; }
-.lup-location-map-tools { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .75rem 1rem; border-top: 1px solid #d0d5dd; }
+.lup-location-map-tools { display: flex; flex-wrap: wrap; overflow-wrap: anywhere; justify-content: space-between; gap: 1rem; align-items: center; padding: .75rem 1rem; border-top: 1px solid #d0d5dd; }
 .lup-location-map-tools button { padding: .6rem .9rem; border: 0; border-radius: .45rem; background: #155eef; color: #fff; font-weight: 700; cursor: pointer; }
 .lup-location-map-tools button:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 760px) { .lup-location-map-head, .lup-location-map-picker { align-items: start; flex-direction: column; } .lup-location-map-picker select { width: 100%; } }

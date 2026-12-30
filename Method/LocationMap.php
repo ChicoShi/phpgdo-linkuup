@@ -46,7 +46,7 @@ final class LocationMap extends \GDO\Core\Method
 			$roomSearch->value($selectedRoom);
 		}
 		Javascript::addJSPreInline('window.LUP_LOCATION_MAP = ' . json_encode([
-			'saveUrl' => href('LinkUUp', 'LocationPolygonSave'),
+			'saveUrl' => href('LinkUUp', 'LocationPolygonSave', '&_fmt=json'),
 			'roomUrl' => href('LinkUUp', 'LocationMapRoom', '&_fmt=json'),
 			'selectedRoom' => $selectedRoom ? (int)$selectedRoom->getID() : null,
 		], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';');

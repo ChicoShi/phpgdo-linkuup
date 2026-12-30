@@ -1,13 +1,36 @@
 /* Shared LinkUUp shell. Navigation has one owner on every backend page. */
 html.lup-backend-ui { scrollbar-gutter:stable; }
 html.lup-backend-ui body {
- --shell-bg:#101d30; --shell-panel:#152c42; --shell-raised:#203e56;
- --shell-text:#eef9ff; --shell-muted:#a9c0d2; --shell-accent:#bce8fa;
- --shell-line:#bce8fa26; --shell-glass:linear-gradient(150deg,#23475dc9,#102136e8);
+ --shell-bg:#0d1d35; --shell-panel:#193450; --shell-raised:#234461;
+ --shell-success:#90ecd9; --shell-success-bg:#123c42; --shell-warning-bg:#432d39;
+ --shell-ribbon:#90ecd9; --shell-glow:#a7d6ff40; --shell-speed:190ms;
+ --shell-text:#eef9ff; --shell-muted:#b1c6d7; --shell-accent:#a7d6ff;
+ --shell-on-accent:#102136; --shell-field:#0e223c; --shell-field-line:#6684a0;
+ --shell-drawer:#10233e; --shell-tint:#bce8fa12; --shell-danger:#ffad98;
+ --shell-line:#bce8fa26; --shell-glass:linear-gradient(150deg,#193450f5,#122942eb);
  --shell-highlight:inset 0 1px 0 #e1f5ff26; --shell-radius:16px;
  background:var(--shell-bg); color:var(--shell-text); font-family:Roboto,'Segoe UI',sans-serif;
 }
-html.lup-backend-ui body.lup-backend {--lup-ink:var(--shell-text); --lup-soft:var(--shell-muted); --lup-blue:var(--shell-accent); --lup-border:var(--shell-line);}
+html.lup-backend-ui {color-scheme:dark;}
+html.lup-backend-ui[data-lup-theme="light"] {color-scheme:light;}
+html.lup-backend-ui[data-lup-theme="light"] body {
+ --shell-success:#096552; --shell-success-bg:#e1f7f1; --shell-warning-bg:#fff0eb;
+ --shell-ribbon:#147866; --shell-glow:#196b9736;
+ --shell-bg:#f2f6fb; --shell-panel:#fff; --shell-raised:#e5edf6; --shell-drawer:#f9fbfe;
+ --shell-text:#18314a; --shell-muted:#405870; --shell-accent:#12638e;
+ --shell-on-accent:#fff; --shell-field:#fff; --shell-field-line:#8197ac; --shell-danger:#a12e21;
+ --shell-line:#ccdbe7; --shell-glass:linear-gradient(150deg,#fffffffc,#f9fbfffa);
+ --shell-highlight:inset 0 1px 0 #fff,0 6px 20px #1f406109; --shell-tint:#326c990e;
+}
+html.lup-backend-ui body.lup-backend {
+ --lup-ink:var(--shell-text); --lup-soft:var(--shell-muted); --lup-blue:var(--shell-accent); --lup-border:var(--shell-line);
+ --lup-admin-bg:var(--shell-bg); --lup-admin-text:var(--shell-text); --lup-admin-muted:var(--shell-muted); --lup-admin-line:var(--shell-line);
+ --bs-body-color:var(--shell-text); --bs-body-bg:var(--shell-bg); --bs-secondary-color:var(--shell-muted);
+ --bs-emphasis-color:var(--shell-text); --bs-border-color:var(--shell-line);
+}
+@supports (color:color-mix(in srgb,black,white)) {
+ html.lup-backend-ui body.lup-backend {--shell-tint:color-mix(in srgb,var(--shell-accent) 9%,transparent);}
+}
 html.lup-backend-ui #wrapper { background:var(--shell-bg); }
 html.lup-backend-ui #page-content-wrapper { width:100%; min-width:0; margin-left:0; background:var(--shell-bg); }
 /* Also prevent an open legacy drawer flashing before the controller loads. */
@@ -23,8 +46,10 @@ html.lup-backend-ui body.lup-backend #wrapper #sidebar-wrapper {
  transform:translateX(calc(-100% - 24px)); visibility:hidden; pointer-events:none;
  transition:none;
 }
-html.lup-backend-ui body.lup-backend #wrapper #sidebar-wrapper[data-lup-animated] { transition:transform 380ms cubic-bezier(.22,.8,.25,1),visibility 380ms; }
+html.lup-backend-ui body.lup-backend #wrapper #sidebar-wrapper[data-lup-animated] { transition:transform var(--shell-speed) cubic-bezier(.22,.8,.25,1),visibility var(--shell-speed); }
 html.lup-backend-ui body.lup-backend.lup-arrival-menu-open #wrapper #sidebar-wrapper { transform:translateX(0); visibility:visible; pointer-events:auto; }
+/* The close control must be focusable on the very first frame. */
+html.lup-backend-ui body.lup-backend.lup-arrival-menu-open #wrapper #sidebar-wrapper[data-lup-animated] {transition-property:transform;}
 html.lup-backend-ui #sidebar-wrapper::before,html.lup-backend-ui #sidebar-wrapper::after { display:none; }
 html.lup-backend-ui .lup-drawer-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-shrink:0; padding:26px 22px; border-bottom:1px solid var(--shell-line); }
 html.lup-backend-ui .lup-drawer-head b { font:400 34px/1 Ubuntu,'Segoe UI',sans-serif; letter-spacing:-.055em; color:var(--shell-text); }
@@ -83,16 +108,21 @@ html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedConte
  position:absolute; inset:calc(100% + 8px) 16px auto auto; z-index:1040;
  width:min(340px,calc(100% - 32px)); max-height:calc(100dvh - 112px);
  margin:0; padding:12px; overflow:auto; overscroll-behavior:auto;
- border:1px solid #bce8fa33; border-radius:22px; background:linear-gradient(155deg,#203e56f5,#102136fa);
+ border:1px solid #bce8fa33; border-radius:22px; background:linear-gradient(155deg,#203e56,#102136);
  box-shadow:var(--shell-highlight),0 20px 50px #030c2066; transform:none;
 }
 html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent.collapse:not(.show) { display:none; }
-html.lup-backend-ui #page-content-wrapper #navbarSupportedContent::before { display:none; }
+html.lup-backend-ui body.lup-arrival-menu-open #page-content-wrapper #navbarSupportedContent,
+html.lup-backend-ui #page-content-wrapper .navbar-toggler[aria-expanded=false] + #navbarSupportedContent.collapsing {visibility:hidden;}
+/* Override the legacy desktop .show rules with the header's translated title. */
+html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent.show::before {content:none;display:none;}
 html.lup-backend-ui #page-content-wrapper #navbarSupportedContent .lup-account-title { padding:10px 12px 16px; margin-bottom:6px; border-bottom:1px solid var(--shell-line); color:var(--shell-muted); font-size:12px; }
 html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent .navbar-nav { display:flex; flex-direction:column; align-items:stretch; gap:3px; width:100%; padding:0; margin:0; }
 html.lup-backend-ui #page-content-wrapper #navbarSupportedContent :is(.nav-item,.nav-link,.gdt-container,.gdt-menu) { display:contents; }
 html.lup-backend-ui #page-content-wrapper #navbarSupportedContent .gdt-link { display:block; width:100%; padding:0; margin:0; }
-html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent a {
+html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent a,
+html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent.show .gdt-link > a,
+html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent.show .gdt-profile-link {
  display:flex; align-items:center; justify-content:flex-start; gap:12px;
  width:100%; max-width:none; min-width:0; min-height:48px; padding:12px;
  border:1px solid transparent; border-radius:12px; background:none; box-shadow:none;
@@ -123,6 +153,8 @@ html.lup-backend-ui #gdo-dsgvo-accept-button { display:inline-flex; align-items:
  html.lup-backend-ui body.lup-backend #content-wrap dl { grid-template-columns:minmax(0,1fr); }
 }
 @media(prefers-reduced-motion:reduce) {
+ /* Legacy global durations must not delay inherited visibility in the drawer. */
+ html.lup-backend-ui #sidebar-wrapper * {transition-property:none;}
  html.lup-backend-ui body.lup-backend #wrapper #sidebar-wrapper[data-lup-animated],html.lup-backend-ui #page-content-wrapper #navbarSupportedContent.collapsing { transition:none; }
 }
 @media(forced-colors:active) {
@@ -241,25 +273,143 @@ html.lup-backend-ui .lup-app-return:hover { background:transparent; text-decorat
 
 /* Same calm navy surfaces and line icons as the app navigator. */
 html.lup-backend-ui body.lup-backend #wrapper #sidebar-wrapper {
- background:#101b2d; border-right:1px solid #263e55; box-shadow:16px 0 48px #03102450;
+ background:var(--shell-drawer); border-right:1px solid var(--shell-line); box-shadow:16px 0 48px #03102438;
 }
-html.lup-backend-ui .lup-drawer-head {padding:0 22px;}
-html.lup-backend-ui .lup-drawer-head b span {color:#afc4d8;}
+html.lup-backend-ui .lup-drawer-head {padding:0 22px;border-bottom:1px solid var(--shell-line);}
+html.lup-backend-ui .lup-drawer-head small {font-size:12px;}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-section {
+ display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.11em;margin:19px 24px 6px;
+}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-section::after {content:"";flex:1;height:1px;background:var(--shell-line);}
+html.lup-backend-ui .lup-drawer-head b span {color:var(--shell-accent);}
 html.lup-backend-ui .lup-drawer-head small,
 html.lup-backend-ui .lup-drawer-section,
-html.lup-backend-ui .lup-drawer-user span {color:#91a9bf;}
+html.lup-backend-ui .lup-drawer-user span {color:var(--shell-muted);}
 html.lup-backend-ui .lup-drawer-section {letter-spacing:.08em;}
-html.lup-backend-ui .lup-drawer-user {background:#16283d;border:1px solid #263e55;border-radius:16px;box-shadow:none;}
+html.lup-backend-ui .lup-drawer-user {background:var(--shell-panel);color:var(--shell-text);border:1px solid var(--shell-line);border-radius:16px;box-shadow:none;}
 html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) li {margin:2px 0;}
 html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a {
- gap:16px;border-radius:12px;border-color:transparent;color:#dfedf6;font-size:14px;line-height:1.45;
+ gap:13px;border-radius:14px;border-color:transparent;color:var(--shell-text);font-size:15px;line-height:1.45;min-height:48px;padding:5px 9px;
 }
-html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a:is(:hover,:focus-visible,[aria-current=page]) {background:#1b3045;border-color:transparent;box-shadow:none;}
-html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a:focus-visible {outline:2px solid #afc4d8;outline-offset:-2px;}
+html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a:is(:hover,:focus-visible,[aria-current=page]) {background:var(--shell-tint);border-color:transparent;box-shadow:none;}
+html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a:focus-visible {outline:2px solid var(--shell-accent);outline-offset:-2px;}
 html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a .gdo-icon {
- width:22px;height:22px;flex:0 0 22px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#afc4d8;
+ width:32px;height:32px;flex:0 0 32px;padding:0;border:0;border-radius:10px;background:var(--shell-tint);box-shadow:none;color:var(--shell-accent);
 }
-html.lup-backend-ui #sidebar-wrapper .lup-nav-line-icon {display:block;width:22px;height:22px;}
-html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a:is(:hover,:focus-visible) .gdo-icon {color:#e5f1fa;}
-html.lup-backend-ui .lup-drawer-languages {border-color:#263e55;}
-html.lup-backend-ui .lup-drawer-languages a {background:#16283d;}
+html.lup-backend-ui #sidebar-wrapper .lup-nav-line-icon {display:block;width:20px;height:20px;}
+html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a[aria-current=page] {
+ color:var(--shell-accent);border-color:var(--shell-line);
+}
+html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a[aria-current=page]::after {
+ content:"";width:6px;height:6px;flex:none;margin-left:auto;border-radius:50%;background:currentColor;
+}
+html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a[aria-current=page] .gdo-icon {
+ color:var(--shell-on-accent);background:var(--shell-accent);
+}
+html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a:is(:hover,:focus-visible) .gdo-icon {color:var(--shell-text);}
+html.lup-backend-ui .lup-drawer-languages {padding:0 22px 18px;border:0;}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-languages .lup-drawer-section {margin:16px 2px 10px;}
+html.lup-backend-ui .lup-drawer-languages .gdo-lang-switch {gap:4px;justify-content:space-between;}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-languages .gdo-lang-switch a {background:var(--shell-panel);color:var(--shell-accent);border:1px solid var(--shell-line);}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-languages .gdo-lang-switch a:is(:hover,[aria-current=true]) {border-color:var(--shell-accent);background:var(--shell-tint);}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-local {list-style:none;padding:0 16px;margin:17px 0 0;}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-local > li {padding:0;margin:0;background:none;border:0;color:var(--shell-text);}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-local .gdt-form.card {margin:0;padding:14px;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .card-title {margin:0 0 12px;font-size:15px;font-weight:500;line-height:1.3;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .gdt-form-fields > .gdt-container {margin:0;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .gdt-form-actions .gdt-container {padding:0;margin:0;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .gdt-submit {width:100%;margin:10px 0 0;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .gdt-submit input {width:100%;text-align:center;font-size:14px;font-weight:500;border-radius:10px;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .inner-form-input input {font-size:16px;border-radius:10px;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .easy-autocomplete {width:100%;max-width:100%;}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .easy-autocomplete-container :is(ul,li) {background:var(--shell-panel);color:var(--shell-text);border-color:var(--shell-line);}
+html.lup-backend-ui #sidebar-wrapper #form_tzform .easy-autocomplete-container li.selected {background:var(--shell-raised);}
+
+/* The logo stays on the page axis until the controls need the extra space. */
+html.lup-backend-ui body.lup-backend #page-content-wrapper nav.lup-shell-header > .container-fluid:has(.lup-sky-switch) {
+ grid-template-columns:44px minmax(0,1fr) 82px 44px; column-gap:12px;
+}
+html.lup-backend-ui #page-content-wrapper nav.lup-shell-header .lup-sky-switch + .navbar-toggler {grid-column:4;}
+@media(min-width:421px) {
+ html.lup-backend-ui body.lup-backend #page-content-wrapper nav.lup-shell-header .navbar-brand:has(+ .lup-sky-switch) {
+  grid-column:2 / 4; justify-self:center;
+ }
+}
+@media(max-width:420px) {
+ html.lup-backend-ui body.lup-backend #page-content-wrapper nav.lup-shell-header > .container-fluid:has(.lup-sky-switch) {
+  padding-inline:12px;column-gap:6px;
+ }
+}
+html.lup-backend-ui .lup-shell-header .lup-sky-switch {
+ grid-area:1 / 3;display:grid;place-items:center;position:relative;width:82px;height:44px;
+ padding:0;border:0;border-radius:22px;background:none;box-shadow:none;cursor:pointer;
+}
+html.lup-backend-ui .lup-sky-switch svg {
+ display:block;overflow:hidden;border-radius:44px;background:linear-gradient(145deg,#17263e,#365582);
+ box-shadow:0 0 0 1px var(--shell-field-line),0 3px 8px #08162620;
+}
+html.lup-backend-ui[data-lup-theme="light"] body.lup-backend #page-content-wrapper #navbarSupportedContent {
+ background:var(--shell-panel);border-color:var(--shell-line);box-shadow:0 12px 42px #203b5626;
+}
+html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent.show a:is(:hover,:focus-visible) {background:var(--shell-tint);}
+html.lup-backend-ui #gdo_dsgvo_panel .gdo_dsgvo_info {background:var(--shell-panel);}
+html.lup-backend-ui #gdo_dsgvo_panel .gdo_dsgvo_info:focus-visible {outline-offset:-3px;}
+html.lup-backend-ui #gdo_dsgvo_panel .gdo_dsgvo_info p {color:var(--shell-text);}
+html.lup-backend-ui body.lup-backend #gdo_dsgvo_panel #gdo-dsgvo-accept-button {padding:10px 18px;background:var(--shell-accent);color:var(--shell-on-accent);}
+
+html.lup-backend-ui #sidebar-wrapper .lup-menu-close {color:var(--shell-accent);background:var(--shell-tint);}
+html.lup-backend-ui #sidebar-wrapper .gdt-form.card {
+ margin:12px 4px;padding:14px;border:1px solid var(--shell-line);border-radius:16px;background:var(--shell-panel);box-shadow:none;
+}
+html.lup-backend-ui #sidebar-wrapper .gdt-form :is(.card-header,.card-footer,.gdt-form-inner) {
+ padding:0;margin:0;border:0;background:none;color:var(--shell-text);
+}
+html.lup-backend-ui #sidebar-wrapper .gdt-form .card-title {margin:0 0 10px;color:var(--shell-text);font-size:16px;}
+html.lup-backend-ui #sidebar-wrapper .gdt-form label {color:var(--shell-muted);font-size:13px;}
+html.lup-backend-ui #sidebar-wrapper .gdt-form .inner-form-input input {
+ background:var(--shell-field);color:var(--shell-text);border-color:var(--shell-field-line);min-height:44px;
+}
+html.lup-backend-ui #sidebar-wrapper .gdt-form .gdt-submit {margin:0;padding:0;background:none;box-shadow:none;border:0;}
+html.lup-backend-ui #sidebar-wrapper .gdt-form .gdt-submit .gdo-icon {display:none;}
+html.lup-backend-ui #sidebar-wrapper .gdt-form .gdt-submit input {
+ padding:8px 14px;min-height:44px;border:0;background:var(--shell-accent);color:var(--shell-on-accent);
+}
+@media(prefers-reduced-motion:reduce) {
+ html.lup-backend-ui .lup-sky-switch,
+ html.lup-backend-ui .lup-sky-switch * {transition-property:none;animation-name:none;}
+}
+@media(forced-colors:active) {
+ html.lup-backend-ui .lup-sky-switch svg {forced-color-adjust:none;outline:1px solid CanvasText;}
+}
+
+/* A single hairline with two points of light, independent of the logo width. */
+html.lup-backend-ui body.lup-backend #page-content-wrapper > nav.lup-shell-header {
+ background:linear-gradient(180deg,var(--shell-tint),transparent);
+}
+html.lup-backend-ui #page-content-wrapper nav.lup-shell-header::after {
+ content:"";display:block;position:absolute;inset:auto 0 -7px;height:13px;pointer-events:none;
+ background:
+  radial-gradient(circle at 27% 50%,var(--shell-accent) 2px,var(--shell-glow) 2.5px,transparent 7px),
+  radial-gradient(circle at 73% 50%,var(--shell-ribbon) 2px,var(--shell-glow) 2.5px,transparent 7px),
+  linear-gradient(90deg,transparent 3%,var(--shell-accent) 27%,var(--shell-glow) 50%,var(--shell-ribbon) 73%,transparent 97%) center/100% 1px no-repeat;
+}
+html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent {
+ border-color:var(--shell-line);background:var(--shell-glass),var(--shell-panel);
+}
+html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent.collapsing {
+ transition:height var(--shell-speed) ease;
+}
+html.lup-backend-ui #sidebar-wrapper .lup-drawer-section::after {
+ background:linear-gradient(90deg,var(--shell-glow),transparent);
+}
+html.lup-backend-ui body.lup-backend :is(#sidebar-wrapper,#page-content-wrapper) :is(a,button,select,input,textarea,summary):focus-visible {
+ outline:2px solid var(--shell-accent);outline-offset:3px;
+}
+@media(prefers-reduced-motion:no-preference) {
+ html.lup-backend-ui #page-content-wrapper nav.lup-shell-header::after {animation:lup-shell-light var(--shell-speed) ease-out;}
+ html.lup-backend-ui body.lup-backend #sidebar-wrapper :is(#leftnav,.lup-drawer-manage) a,
+ html.lup-backend-ui body.lup-backend #page-content-wrapper #navbarSupportedContent a {
+  transition:background-color var(--shell-speed),border-color var(--shell-speed),color var(--shell-speed);
+ }
+}
+@keyframes lup-shell-light {from {opacity:0;transform:scaleX(.85);} to {opacity:1;transform:scaleX(1);}}
