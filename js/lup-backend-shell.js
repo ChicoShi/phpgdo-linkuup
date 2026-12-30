@@ -692,14 +692,44 @@
                     if (new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current','page');
                 });
             }
+            // Rooms.php has six columns, plus an optional staff flyer. Keep the
+            // actual cells, sort links and filter fields in the original table.
+            const rooms = /\/linkuup[.;]rooms[.;]/i.test(location.pathname);
+            const roomList = table => {
+                if (!rooms || !table.tHead || table.tFoot || table.tBodies.length !== 1) return false;
+                const heading = Array.from(table.tHead.rows).at(-1);
+                if (!heading || ![6, 7].includes(heading.cells.length)) return false;
+                const columns = Array.from(heading.cells);
+                const rows = Array.from(table.tBodies[0].rows);
+                const flat = row => row.cells.length === columns.length &&
+                    Array.from(row.cells).every(cell => cell.colSpan === 1 && cell.rowSpan === 1);
+                if (!rows.length || !flat(heading) || !rows.every(flat)) return false;
+                const labels = columns.map(cell => (cell.querySelector('label') || cell).textContent.trim());
+                if (labels.some(label => !label)) return false;
+                columns.forEach(th => th.setAttribute('scope','col'));
+                heading.classList.add('lup-room-columns');
+                table.tHead.classList.toggle('lup-plain-columns', table.tHead.rows.length === 1 &&
+                    !heading.querySelector('a,button,input,textarea,select,[tabindex]'));
+                rows.forEach(row => Array.from(row.cells).forEach((cell,i) => {
+                    if (cell.dataset.roomLabel !== labels[i]) cell.dataset.roomLabel = labels[i];
+                }));
+                return true;
+            };
             const decorateTables = () => {
                 content.querySelectorAll('table').forEach(table => {
                     if (table.closest('.editormd,.CodeMirror')) return;
                     table.classList.add('lup-data-table');
-                    if (table.closest('.lup-table-scroll')) return;
-                    const wrap=document.createElement('div');wrap.className='lup-table-scroll';
-                    wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',de?'Tabelle horizontal scrollen':'Scroll table horizontally');
-                    table.before(wrap);wrap.append(table);
+                    let wrap=table.parentElement.closest('.lup-table-scroll');
+                    if (!wrap) {
+                        wrap=document.createElement('div');wrap.className='lup-table-scroll';
+                        wrap.tabIndex=0;wrap.setAttribute('role','region');
+                        table.before(wrap);wrap.append(table);
+                    } else if (table.parentElement !== wrap) return;
+                    const compact=roomList(table);
+                    table.classList.toggle('lup-room-list',compact);
+                    wrap.classList.toggle('lup-room-wrap',compact);
+                    wrap.setAttribute('aria-label',compact ? (de?'Orte':'Locations') :
+                        (de?'Tabelle horizontal scrollen':'Scroll table horizontally'));
                 });
             };
             decorateTables();
@@ -752,7 +782,8 @@
             // Filtered and asynchronously loaded tables need the same treatment.
             let tableFrame=0;
             new MutationObserver(records => {
-                if (tableFrame || !records.some(record => [...record.addedNodes].some(node => node.nodeType===1 && (node.matches('table') || node.querySelector('table'))))) return;
+                if (tableFrame || !records.some(record => (rooms && record.target.closest('table')) ||
+                    [...record.addedNodes].some(node => node.nodeType===1 && (node.matches('table') || node.querySelector('table'))))) return;
                 tableFrame=requestAnimationFrame(()=>{tableFrame=0;decorateTables();});
             }).observe(content,{childList:true,subtree:true});
         }

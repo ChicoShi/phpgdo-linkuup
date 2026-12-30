@@ -234,7 +234,7 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-for
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-field-readonly { opacity:.65; }
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .gdt-form-actions { margin-top:28px;padding-top:22px;border-top:1px solid #c5e9ff1a; }
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .gdt-form-actions .gdt-submit { flex:0 1 280px; }
-html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .gdt-submit input { min-height:48px;border-radius:14px;background:#23405e;border-color:#426386;box-shadow:none;color:#e5f1fa; }
+html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .gdt-submit input { min-height:48px;border-radius:14px;background:var(--shell-accent);border-color:transparent;box-shadow:none;color:var(--shell-on-accent); }
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-tools { margin:26px 0 0 256px;border-top:1px solid #c5e9ff1a;padding-top:18px; }
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-tools summary { display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;min-height:44px;color:var(--shell-muted);font-size:13px;padding:10px 0; }
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-tools .lup-section-nav { margin-top:12px; }
@@ -247,13 +247,15 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-set
 }
 @media(max-width:600px) {
  html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings { padding:26px 16px 48px; }
- html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-heading { margin-bottom:22px; }
+ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-heading { margin-bottom:14px; }
  html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-heading p { font-size:13px; }
  html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-section .gdt-form:is(#form,.gdt-form) { padding:22px 18px;border-radius:18px; }
- html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .card-header { grid-template-columns:40px minmax(0,1fr);gap:8px 12px;padding-bottom:24px; }
+ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .card-header { grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding-bottom:17px;margin-bottom:0; }
  html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-mark { width:40px;height:40px;border-radius:14px;font-size:18px; }
  html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .card-title { font-size:22px; }
- html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form-fields { grid-template-columns:minmax(0,1fr);gap:22px; }
+ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form-fields { grid-template-columns:minmax(0,1fr);gap:16px; }
+ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .gdt-form-actions {margin-top:16px;padding-top:14px;}
+ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .gdt-form-actions > .gdt-container {margin:0;}
  html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .gdt-form:is(#form,.gdt-form) .gdt-form-actions .gdt-submit { flex:1 1 100%; }
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
@@ -403,39 +405,40 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-orders-page .gdo-table-ca
 
 /* Profile: preserve server-approved values; group the original nodes. */
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-card {background:none;border:0;box-shadow:none;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-card > .card-header {display:flex;align-items:center;flex-wrap:wrap;gap:20px;padding:30px;border:1px solid #d8f5ff35;border-radius:26px;background:radial-gradient(ellipse at 0 0,#bce8fa20,transparent 65%),linear-gradient(135deg,#23475d88,#10213680);box-shadow:inset 0 1px 0 #ffffff30;margin-bottom:28px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .gdt-card-title-texts {flex:1;min-width:160px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-card > .card-header {display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:20px;border:1px solid var(--shell-line);border-radius:20px;background:var(--shell-glass);box-shadow:var(--shell-highlight);margin-bottom:16px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .gdt-card-title-texts {flex:1;min-width:110px;overflow-wrap:anywhere;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-header .card-title h3 {font-size:30px;font-weight:500;margin:0 0 8px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-header .card-subtitle h5 {font-size:12px;font-weight:400;line-height:1.6;color:#a9c0d2;margin:0;letter-spacing:0;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-header .card-subtitle h5 {font-size:12px;font-weight:400;line-height:1.6;color:var(--shell-muted);margin:0;letter-spacing:0;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-avatar {flex:none;margin:0;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-avatar a {display:block;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-avatar .gdo-avatar {display:flex;border-radius:50%;box-shadow:0 0 0 5px #bce8fa12;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-edit {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #bce8fa55;border-radius:14px;background:#bce8fa12;color:#d8f5ff;text-decoration:none;font-size:13px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-edit {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--shell-line);border-radius:14px;background:var(--shell-tint);color:var(--shell-accent);text-decoration:none;font-size:13px;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-card .gdt-card-middle {padding:0;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-card .gdt-card-fields {display:block;padding:0;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section {margin:0 0 26px;padding:26px;border:1px solid #c5efff24;border-radius:24px;background:linear-gradient(135deg,#c5efff09,#10324840);box-shadow:inset 0 1px 0 #effaff15;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section h2 {margin:0 0 22px;font-size:20px;font-weight:500;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section summary {cursor:pointer;color:#a9c7d8;min-height:32px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section[open] summary {margin-bottom:22px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact {min-width:0;padding-bottom:16px;border-bottom:1px solid #bce8fa1c;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact > label,.lup-person-fact > .gdt-card-label {display:flex;align-items:center;gap:8px;float:none;width:auto;padding:0;margin:0 0 10px;color:#9dbdce;font-size:12px;font-weight:400;white-space:normal;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact > span,.lup-person-fact > .gdt-card-message {display:block;float:none;width:auto;margin:0;padding:0;color:#e4f5ff;font-size:15px;font-weight:400;white-space:normal;overflow-wrap:anywhere;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact .gdo-icon {color:#bce8fa;flex:none;max-width:25px;overflow:hidden;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-empty {opacity:.65;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section {margin:0 0 14px;padding:18px;border:1px solid var(--shell-line);border-radius:18px;background:var(--shell-glass);box-shadow:var(--shell-highlight);}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section h2 {margin:0 0 14px;font-size:18px;font-weight:500;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section summary {cursor:pointer;color:var(--shell-muted);min-height:44px;line-height:44px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section[open] summary {margin-bottom:12px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact {min-width:0;padding-bottom:10px;border-bottom:1px solid var(--shell-line);overflow-wrap:anywhere;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact > :is(label,.gdt-card-label) {display:flex;align-items:center;gap:8px;float:none;width:auto;padding:0;margin:0 0 4px;color:var(--shell-muted);font-size:12px;font-weight:400;white-space:normal;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact > :is(span,.gdt-card-message) {display:block;float:none;width:auto;margin:0;padding:0;color:var(--shell-text);font-size:14px;font-weight:400;white-space:normal;overflow-wrap:anywhere;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact .gdo-icon {color:var(--shell-accent);flex:none;max-width:25px;overflow:hidden;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact:not(.lup-person-empty) {border-color:var(--shell-ribbon);}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-empty > :is(span,.gdt-card-message) {color:var(--shell-muted);font-size:13px;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-story {grid-column:1/-1;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact .gdt-color {display:inline-block;border-radius:8px;padding:3px 10px;border:1px solid #bce8fa40;}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-fact .gdt-card-message p {margin:0;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page :is(a,summary):focus-visible {outline:2px solid #bce8fa;outline-offset:4px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page :is(a,summary):focus-visible {outline:2px solid var(--shell-accent);outline-offset:4px;}
 @media(max-width:800px){
 html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-facts {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:480px){
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-card > .card-header {padding:24px 20px;gap:16px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-header .card-title h3 {font-size:25px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section {padding:22px 20px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-facts {grid-template-columns:minmax(0,1fr);gap:18px;}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-edit {width:100%;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-card > .card-header {padding:12px 14px;gap:8px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .card-header .card-title h3 {font-size:22px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-section {padding:14px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-facts {gap:10px 14px;}
+html.lup-backend-ui body.lup-backend #content-wrap.lup-person-page .lup-person-edit {margin-left:auto;}
 }
 
 /* Log browser uses existing controls and permissions. */
@@ -811,7 +814,8 @@ html.lup-backend-ui body.lup-backend #content-wrap > #form.gdt-form.gdt-form-com
 html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap :is(
  .lup-order-filters,.lup-orders-empty,.lup-person-card > .card-header,.lup-person-section,.gdo-logs-files,
  .lup-settings-nav,.lup-settings-mark,.lup-settings-picker select,.lup-credits-hero,.lup-credits-wallet,
- .lup-credits-order,.operator-preview-choice,.gdo-operator-applications,.gdo-operator-applications article
+ .lup-credits-order,.operator-preview-choice,.gdo-operator-applications:where(:not(.operator-application-entry)),
+ .gdo-operator-applications article:where(:not(.operator-benefits article))
 ) {background:var(--shell-glass);color:var(--shell-text);border-color:var(--shell-line);color-scheme:light;}
 html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap :is(.lup-settings-section,.gdo-operator-applications) .gdt-form:is(#form,.gdt-form),
 html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap.lup-credits-page .gdt-form:is(#form,.gdt-form) {
@@ -855,12 +859,12 @@ html.lup-backend-ui body.lup-backend #content-wrap > #form.gdt-form.lup-signin {
  --windows:#9bc6e3;--pin:#d1f2ff;--dawn:linear-gradient(165deg,#172e4a,#345c89 65%,#8bb2d0);
  --inset:clamp(18px,5vw,32px);
  width:min(100%,476px);margin:0 auto;padding:0;border:1px solid var(--shell-line);
- border-radius:24px;background:#16283e;box-shadow:0 20px 58px #06112440;
+ border-radius:24px;background:var(--shell-glass);box-shadow:0 20px 58px #06112440;
 }
 html.lup-backend-ui[data-lup-theme=light] body.lup-backend #content-wrap > #form.gdt-form.lup-signin {
- --ridge:#aed1e4;--city:#7ca9c6;--shore:#5686a7;--bridge:#5482a4;
- --windows:#daf2ff;--pin:#165677;--dawn:linear-gradient(155deg,#b4dbf5,#e2f5ff 75%,#fff2dc);
- background:#fff;box-shadow:0 16px 46px #2c507915;
+ --ridge:#99c9c6;--city:#649da5;--shore:#397185;--bridge:#325d73;
+ --windows:#fff6e2;--pin:#165677;--dawn:linear-gradient(145deg,#afdedf,#f7edd6 70%,#ffd1a4);
+ background:var(--shell-glass);box-shadow:0 16px 46px #2c507915;
 }
 html.lup-backend-ui #content-wrap .lup-signin-sky {
  aspect-ratio:480/92;min-height:62px;max-height:92px;border-radius:23px 23px 0 0;overflow:hidden;
@@ -1055,15 +1059,18 @@ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form butto
  html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav {gap:4px;margin-bottom:15px;}
  html.lup-backend-ui body.lup-backend #content-wrap #tabs.lup-admin-nav > a {min-height:56px;gap:5px;font-size:12px;padding:7px 2px;}
  html.lup-backend-ui body.lup-backend #content-wrap :is(.lup-admin-hub-head,.lup-room-composer-head,.operator-invitation) {
-  padding:20px 20px 128px;border-radius:20px;min-height:0;
+  padding:18px 18px 103px;border-radius:20px;min-height:0;
  }
- html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood {inset:auto 0 0;width:100%;max-width:none;height:125px;}
- html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood svg {width:218px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood {inset:auto 0 0;width:100%;max-width:none;height:99px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-neighbourhood svg {width:171px;}
  html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-actions {grid-template-columns:minmax(0,1fr);margin:14px 0;padding:0;}
  html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action {padding:14px 6px;min-height:82px;gap:12px;}
  html.lup-backend-ui body.lup-backend #content-wrap .lup-admin-action-primary {margin:0;padding:14px;}
  html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-guide {display:grid;justify-content:start;padding:16px 8px;gap:7px;}
  html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-form:is(#form,.gdt-form) {padding:18px 16px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-form:is(#form,.gdt-form) .card-header {margin:0;padding:0 0 16px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-form:is(#form,.gdt-form) .gdt-form-fields > .gdt-container {margin-bottom:14px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-composer-form .gdt-form:is(#form,.gdt-form) .gdt-form-actions {padding-top:6px;}
 }
 
 
@@ -1088,12 +1095,58 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-set
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-section .gdt-form:is(#form,.gdt-form),
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings nav.lup-settings-nav {background:var(--shell-glass);border-color:var(--shell-line);box-shadow:var(--shell-highlight);}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-nav button[aria-pressed=true] {background:var(--shell-tint);color:var(--shell-accent);box-shadow:inset 3px 0 var(--shell-accent);}
-html.lup-backend-ui body.lup-backend #content-wrap.lup-account-settings .lup-settings-section .gdt-submit input[type=submit] {background:var(--shell-accent);color:var(--shell-on-accent);border-color:transparent;}
 
 html.lup-backend-ui body.lup-backend #content-wrap .gdt-table .gdo-table-caption {background:none;color:var(--shell-text);border:none;padding-block:12px 16px;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll {scrollbar-color:var(--shell-field-line) var(--shell-bg);border-radius:16px;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll .lup-data-table :is(td,th) {border-color:var(--shell-line);padding:14px 16px;}
 html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll .lup-data-table tbody tr:is(:hover,:focus-within) td {background:var(--shell-tint);}
+
+/* Preserve the native table on large screens and in complex/unknown layouts. */
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody td:nth-child(2) a {
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+ gap:6px;padding:0 10px;border-radius:15px;color:var(--shell-accent);background:var(--shell-tint);
+ font-weight:500;line-height:1.3;text-decoration:none;
+}
+html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody td:nth-child(2) a:is(:hover,:focus-visible) {
+ background:var(--shell-accent);color:var(--shell-on-accent);
+}
+@media (max-width:760px) {
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-table-scroll.lup-room-wrap {
+  border:0;background:none;border-radius:0;padding:2px;
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-wrap table.lup-room-list,
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list :is(thead,tbody) {
+  display:grid;gap:12px;min-width:0;width:100%;background:none;border:0;
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list thead.lup-plain-columns {
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list :is(.lup-room-columns,tbody tr) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+  gap:8px 12px;min-width:0;padding:12px 15px;border:1px solid var(--shell-line);
+  border-radius:18px;background:var(--shell-glass);box-shadow:var(--shell-highlight);
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-wrap .lup-room-list :is(.lup-room-columns,tbody tr:nth-child(n)) > :is(th,td) {
+  display:block;min-width:0;width:auto;padding:0;border:0;background:none;white-space:normal;
+  font-size:14px;overflow-wrap:anywhere;line-height:1.45;text-align:start;box-shadow:none;
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list :is(th,td) :is(input,select,a,img) {
+  max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list th a {display:inline-flex;align-items:center;min-height:44px;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody td::before {
+  display:block;content:attr(data-room-label);color:var(--shell-muted);font:500 11px/1.5 Ubuntu,sans-serif;
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody td:nth-child(2) {justify-self:end;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody td:nth-child(2):has(a)::before,
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody td:nth-child(3)::before {display:none;}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-wrap .lup-room-list tbody tr:nth-child(n) > td:nth-child(3) {
+  grid-column:1/-1;font-size:19px;font-weight:500;letter-spacing:-.02em;
+  padding-bottom:9px;border-bottom:1px solid var(--shell-line);
+ }
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody td:last-child:nth-child(even) {grid-column:1/-1}
+ html.lup-backend-ui body.lup-backend #content-wrap .lup-room-list tbody tr:focus-within {border-color:var(--shell-accent)}
+}
 html.lup-backend-ui body.lup-backend :is(.alert.alert-success,.gdo-success,.gdt-success,.alert.alert-danger,.alert.alert-warning,.gdo-error,.gdt-error) {
  color:var(--shell-danger);background:var(--shell-warning-bg);border:0;border-inline-start:3px solid currentColor;
  padding:14px 18px;border-radius:4px 14px 14px 4px;line-height:1.55;overflow-wrap:anywhere;max-width:100%;
