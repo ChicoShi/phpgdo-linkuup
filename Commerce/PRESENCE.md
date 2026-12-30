@@ -14,6 +14,14 @@ Das startet keine Bestellannahme. Beim Ausblenden pausieren neue Bestellungen.
 Die Bearbeitung vorhandener Bestellungen bleibt möglich. Beide Schalter prüfen
 die aktuelle Revision, bevor sie den Stand speichern.
 
+Die Gastansicht nutzt im aktivierten lokalen Pilotbetrieb ausschließlich
+`GET GastroMenu`. Sie benötigt eine ausdrücklich veröffentlichte Karte, eine
+aktive Location und eine gültige Freigabe des aktuellen Betreibers. Bei einem
+Eigentümerwechsel bleibt eine Karte des vorherigen Betreibers zunächst verborgen.
+Die Antwort enthält nur die öffentliche Speisekarte und den Betriebsstatus.
+Für Bestellungen gelten weiter die Mitglieds- und Standortprüfungen in
+`GastroLocal`.
+
 ## HTTP-Vertrag
 
 `state` bleibt als GET ohne Standort lesbar. Für eine Standortprüfung unterstützt
