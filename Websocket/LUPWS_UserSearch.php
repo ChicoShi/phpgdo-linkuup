@@ -23,7 +23,6 @@ class LUPWS_UserSearch extends LUPWS_Command
 		}
 
 		$q = GDO::escapeS($msg->readString());
-		$result = $query->exec();
         $condition = sprintf('user_type IN ("guest", "member") AND (user_name LIKE \'%%%1$s%%\' OR user_guest_name LIKE \'%%%1$s%%\')', $q);
         $order = sprintf(
             'CASE
@@ -34,8 +33,8 @@ class LUPWS_UserSearch extends LUPWS_Command
                 LEAST(
                     COALESCE(LENGTH(user_name), 999999),
                     COALESCE(LENGTH(user_guest_name), 999999)
-                ) ASC
-                user_name ASC',
+                ) ASC,
+                user_name ASC, user_id ASC',
             $q
         );
         $query = GDO_User::table()

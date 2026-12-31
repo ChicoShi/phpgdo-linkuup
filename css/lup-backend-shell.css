@@ -33,6 +33,27 @@ html.lup-backend-ui body.lup-backend {
 }
 html.lup-backend-ui #wrapper { background:var(--shell-bg); }
 html.lup-backend-ui #page-content-wrapper { width:100%; min-width:0; margin-left:0; background:var(--shell-bg); }
+/* The public landing page owns its sky. Inside the workspace, keep fields and
+   dialogs opaque while the space between panels picks up the app's colours. */
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) {
+ --shell-bg:#0d1a31;--shell-panel:#142942;--shell-raised:#203d52;
+ --shell-field:#0f2239;--shell-accent:#98ebdc;--shell-glow:#6fdcca29;
+ --shell-glass:linear-gradient(125deg,#203e54eb,#142740ed 68%);
+ --lup-west:#20626788;--lup-east:#43578a80;
+}
+html.lup-backend-ui[data-lup-theme=light] body.lup-backend:not(.lup-arrival-active) {
+ --shell-bg:#eceeea;--shell-panel:#f9f9f4;--shell-raised:#e1eeea;--shell-drawer:#f4f6f1;
+ --shell-field:#fffdf9;--shell-field-line:#779297;--shell-text:#102d40;--shell-muted:#385569;
+ --shell-accent:#105569;--shell-ribbon:#137967;--shell-glow:#4999922b;--shell-line:#22475833;
+ --shell-glass:linear-gradient(120deg,#f6fcf9d9,#fff9f0cf);--shell-tint:#14625d0f;
+ --shell-highlight:inset 0 1px 0 #ffffff9e,0 6px 20px #1f406109;
+ --lup-west:#a6d3d5;--lup-east:#ffdfb8;
+}
+html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #page-content-wrapper {
+ background:radial-gradient(ellipse at 0 12%,var(--lup-west),transparent 58%),
+  radial-gradient(ellipse at 100% 24%,var(--lup-east),transparent 64%),var(--shell-bg);
+ background-size:100% min(1000px,100vh);background-repeat:no-repeat;min-height:100vh;
+}
 /* Also prevent an open legacy drawer flashing before the controller loads. */
 html:not(.lup-backend-ui) #sidebar-wrapper,html.lup-backend-ui body:not(.lup-backend) #sidebar-wrapper { visibility:hidden; }
 html.lup-backend-ui body.lup-backend #wrapper #sidebar-wrapper {

@@ -9,16 +9,33 @@
 
 	// The estimate must work even when the map cannot be loaded.
 	let circle;
+	let syncingRadius = false;
+
+	// Work on the same decimal endpoints as BookVisibility::cost. Both
+	// distances are in the 0.010..42000 km range, including map fractions.
+	function creditCost(from, to, rate) {
+		if (to <= from || rate <= 0) { return 0; }
+		const [a, x = ''] = String(from).split('.');
+		const [b, y = ''] = String(to).split('.');
+		const digits = Math.max(x.length, y.length);
+		const scale = BigInt('1' + '0'.repeat(digits));
+		const delta = BigInt(b + y.padEnd(digits, '0')) - BigInt(a + x.padEnd(digits, '0'));
+		return (delta * BigInt(rate) + scale - BigInt(1)) / scale;
+	}
+
 	function update() {
 		const km = Number(input.value.replace(',', '.'));
 		if (!Number.isFinite(km) || km < 0.01 || km > 42000) {
 			cost.textContent = '–';
 			return;
 		}
-		const credits = Math.ceil(Math.max(0, km - config.view) * config.creditsPerKm);
-		cost.textContent = km.toFixed(3) + ' km — ' + credits + ' Credits';
+		const credits = creditCost(config.view, km, config.creditsPerKm);
+		const distance = Number(km.toFixed(3)) === km ? km.toFixed(3) : String(km);
+		cost.textContent = distance + ' km — ' + credits + ' Credits';
 		if (circle && Math.abs(circle.getRadius() - km * 1000) > 0.001) {
-			circle.setRadius(km * 1000);
+			syncingRadius = true;
+			try { circle.setRadius(km * 1000); }
+			finally { syncingRadius = false; }
 		}
 	}
 	input.addEventListener('input', update);
@@ -41,6 +58,7 @@
 			fillColor: '#7d101c', fillOpacity: 0.22
 		});
 		circle.addListener('radius_changed', () => {
+			if (syncingRadius) { return; }
 			input.value = (circle.getRadius() / 1000).toFixed(3);
 			update();
 		});

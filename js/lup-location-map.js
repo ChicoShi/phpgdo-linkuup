@@ -27,6 +27,7 @@
 	let active = null;
 	let saveTimer = null;
 	let nextRoom = null;
+	let positionRequest = 0;
 	window.addEventListener('beforeunload', (event) => {
 		if (active?.dirty || active?.saving) {
 			event.preventDefault();
@@ -123,6 +124,7 @@
 		const layer = layers.get(id);
 		if (!layer) { return; }
 		if (active && active !== layer) {
+			positionRequest++;
 			active.polygon.setEditable(false);
 			active.polygon.setDraggable(false);
 			active.polygon.setMap(null);
@@ -351,10 +353,15 @@
 	}
 
 	function setCurrentPosition(id) {
+		const layer = layers.get(id);
+		if (!layer || layer !== active || layer.revision || nextRoom) { return; }
+		const request = ++positionRequest;
+		const revision = layer.revision;
+		const current = () => request === positionRequest && active === layer &&
+			layers.get(id) === layer && layer.revision === revision && !nextRoom;
 		setStatus('Aktuelle Position wird übernommen …');
 		navigator.geolocation.getCurrentPosition((position) => {
-			const layer = layers.get(id);
-			if (!layer) { return; }
+			if (!current()) { return; }
 			const lat = position.coords.latitude;
 			const lng = position.coords.longitude;
 			layer.location.lat = lat;
@@ -366,7 +373,9 @@
 			map.setCenter({lat, lng});
 			map.setZoom(17);
 			markDirty();
-		}, () => setStatus('Standortfreigabe fehlt – bitte Marker manuell setzen.'));
+		}, () => {
+			if (current()) { setStatus('Standortfreigabe fehlt – bitte Marker manuell setzen.'); }
+		});
 	}
 
 	roomSearch?.addEventListener('gdo-completion', (event) => {
@@ -375,6 +384,7 @@
 			nextRoom = null;
 			return;
 		}
+		positionRequest++;
 		nextRoom = id;
 		if (active?.dirty || active?.saving) {
 			clearTimeout(saveTimer);

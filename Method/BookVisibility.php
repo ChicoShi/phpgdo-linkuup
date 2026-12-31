@@ -66,7 +66,7 @@ final class BookVisibility extends MethodForm
 	{
 		$room = $this->room();
 		$newView = (float)$form->getFormVar('room_view');
-		$cost = $this->cost(max(0.0, $newView - $room->getView()));
+		$cost = $this->cost($room->getView(), $newView);
 		$user = GDO_User::current();
 		if ($cost && !$this->chargeCredits($user, $cost))
 		{
@@ -77,10 +77,20 @@ final class BookVisibility extends MethodForm
 		return $this->redirectMessage('msg_lup_visibility_booked', [$room->gdoDisplay('room_name'), $newView, $cost], $room->href_edit());
 	}
 
-	private function cost(float $increase): int
+	private function cost(float $from, float $to): int
 	{
-		$module = Module_LinkUUp::instance();
-		return $increase > 0 ? (int)ceil($increase * $module->cfgCreditsViewKM()) : 0;
+		$rate = Module_LinkUUp::instance()->cfgCreditsViewKM();
+		if ($to <= $from || $rate <= 0) { return 0; }
+
+		// Subtract decimal endpoints before multiplying. The form steps in metres
+		// but the map may store a finer radius. Round up once, at the end.
+		$delta = bcsub(json_encode($to, JSON_THROW_ON_ERROR), json_encode($from, JSON_THROW_ON_ERROR), 18);
+		$price = bcmul($delta, (string)$rate, 18);
+		if (bccomp($price, (string)PHP_INT_MAX, 18) > 0) {
+			throw new \OverflowException('Visibility price exceeds integer range');
+		}
+		$whole = (int)$price;
+		return $whole + (bccomp($price, (string)$whole, 18) > 0 ? 1 : 0);
 	}
 
 	private function chargeCredits(GDO_User $user, int $cost): bool
