@@ -84,8 +84,10 @@
             // Editors/autocompletes keep their original instances; notify resize after reveal.
             requestAnimationFrame(()=>{
                 window.dispatchEvent(new Event('resize'));
-                if (scrollToSection) {
-                    window.scrollTo({top:Math.max(0,active.block.getBoundingClientRect().top + window.scrollY - 20),behavior:'smooth'});
+                const top = active.block.getBoundingClientRect().top;
+                if (scrollToSection && (top < 0 || top > window.innerHeight - 130)) {
+                    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    window.scrollTo({top:Math.max(0,top + window.scrollY - 20),behavior:reduced?'instant':'smooth'});
                 }
             });
         };
@@ -232,6 +234,56 @@
         const back=content.querySelector('.lup-app-return');if(back)back.textContent=de?'← Zurück zu LinkUUp':'← Back to LinkUUp';
         if(back)back.after(hero,uses,order,help);else content.prepend(hero,uses,order,help);
     };
+    // A non-interactive street scene. The header reserves its space in CSS.
+    const addNeighbourhood = content => {
+        const head = content.querySelector('.lup-admin-hub-head,.lup-room-composer-head,.operator-invitation');
+        if (!head) return;
+        const scene = document.createElement('div');
+        scene.className = 'lup-neighbourhood';
+        scene.setAttribute('aria-hidden', 'true');
+        scene.innerHTML = `<svg viewBox="0 0 360 200" fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <g stroke="var(--shell-accent)" opacity=".22">
+                <path d="M25 92 141 26l189 88-119 68Z" stroke-dasharray="2 6"/>
+                <ellipse cx="187" cy="111" rx="162" ry="62" transform="rotate(-9 187 111)"/>
+                <path d="M87 31v10m-5-5h10M297 63v8m-4-4h8"/>
+            </g>
+            <g stroke="var(--scene-edge)">
+                <path fill="var(--scene-shadow)" d="m22 112 131-61 183 49v10l-151 79-75-29-35 3-53-40Z"/>
+                <path fill="var(--scene-map)" d="m22 112 131-68 183 56-151 78-74-29-35 3Z"/>
+                <path fill="var(--scene-light)" d="m22 112 54 40 35-3 74 29 1-16-75-25-37 3Z"/>
+                <path d="m43 101 144 54 112-57M91 77l144 56M67 124l123-66m-79 79 125-68m-53 93 113-62M128 57l149 55" opacity=".8"/>
+            </g>
+            <path d="m60 126 78-41 109 40-53 28" stroke="var(--scene-trail)" stroke-width="2.6"/>
+            <g stroke="var(--scene-trail)">
+                <circle cx="60" cy="126" r="6"/><circle cx="194" cy="153" r="6"/>
+                <circle cx="60" cy="126" r="2" fill="var(--scene-trail)"/><circle cx="194" cy="153" r="2" fill="var(--scene-trail)"/>
+            </g>
+            <path fill="var(--scene-light)" d="M80 107V74l24-12 21 9v32l-25 12Z"/>
+            <path fill="var(--scene-shadow)" d="m100 82 25-11v32l-25 12Z"/>
+            <path fill="var(--scene-roof)" d="m80 74 24-12 21 9-25 11Z"/>
+            <path d="m86 83 8 3m-8 5 8 3m-8 5 8 3" stroke="var(--scene-window)" stroke-width="3"/>
+            <path fill="var(--scene-light)" d="M228 101V56l30-16 21 10v45l-31 16Z"/>
+            <path fill="var(--scene-shadow)" d="m248 66 31-16v45l-31 16Z"/>
+            <path fill="var(--scene-roof)" d="m228 56 30-16 21 10-31 16Z"/>
+            <path d="m255 72 16-8m-16 18 16-8m-16 18 16-8" stroke="var(--scene-window)" stroke-width="3"/>
+            <path fill="var(--scene-roof)" d="M126 112V79l45-20 54 20v33l-43 23Z"/>
+            <path fill="var(--scene-light)" d="m182 99 43-20v33l-43 23Z"/>
+            <path fill="var(--scene-shadow)" d="m137 111 1-18 17 7v18Zm25 10v-19l12 5v19Zm30 1v-16l24-12v16Z"/>
+            <path d="m123 79 48-23 57 22-46 23Z" fill="var(--scene-window)" stroke="var(--scene-edge)"/>
+            <path d="m123 79 59 22-6 10-60-23Z" fill="var(--scene-trail)"/>
+            <path d="m130 82-6 9m21-4-6 9m21-3-6 9m21-4-6 9" stroke="var(--scene-shadow)" stroke-width="6" stroke-linecap="butt"/>
+            <path d="m182 101 46-23 4 9-56 24Z" fill="var(--scene-shadow)"/>
+            <g fill="var(--scene-trail)"><circle cx="106" cy="113" r="8"/><circle cx="246" cy="92" r="8"/><circle cx="293" cy="95" r="6"/></g>
+            <path d="M106 113v12m140-33v14m47-10v9" stroke="var(--scene-shadow)" stroke-width="3"/>
+            <ellipse cx="174" cy="77" rx="18" ry="6" fill="var(--scene-shadow)" opacity=".6"/>
+            <circle cx="174" cy="37" r="35" fill="var(--scene-trail)" opacity=".13"/>
+            <path d="M174 75c-8-10-25-22-25-38a25 25 0 1 1 50 0c0 16-17 28-25 38Z" fill="var(--scene-trail)" stroke="var(--scene-shadow)" stroke-width="2"/>
+            <circle cx="174" cy="37" r="10" fill="var(--scene-shadow)"/>
+            <circle cx="174" cy="37" r="4" fill="var(--scene-window)"/>
+        </svg>`;
+        head.append(scene);
+    };
+
     const enhanceOperatorPreview = content => {
         const dialog=content.querySelector('.operator-preview-dialog');
         if (!dialog || typeof dialog.showModal !== 'function') return;
@@ -358,11 +410,87 @@
         };
         [range,start,end].forEach(input=>input.addEventListener('change',update));update();
     };
+    // A small, purely decorative skyline. The sky follows the same mode as the switch.
+    const decorateLogin = (card, title, de) => {
+        card.classList.add('lup-signin');
+        const heading = card.querySelector('.card-title');
+        if (heading) heading.textContent = title;
+        const city = document.createElement('div');
+        city.className = 'lup-signin-sky';
+        city.setAttribute('aria-hidden', 'true');
+        city.innerHTML = `<svg viewBox="0 0 480 92" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+            <g class="lup-night">
+                <path fill="#f3faff" d="M383 13a14 14 0 1 0 12 21 15 15 0 0 1-12-21Z"/>
+                <path fill="#c4e7fc" d="m88 18 1.4 4.4L94 24l-4.6 1.5L88 30l-1.6-4.5L82 24l4.4-1.6Zm240 7 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+                <path stroke="#e1f4ff" stroke-width="2.4" stroke-linecap="round" d="M48 38h.1M124 12h.1M204 25h.1M257 12h.1M303 23h.1M352 14h.1M420 25h.1M153 35h.1"/>
+            </g>
+            <g class="lup-day">
+                <circle cx="376" cy="30" r="15" fill="#ffda88"/>
+                <path fill="white" opacity=".8" d="M74 29q4-6 10-5c3-10 18-11 22 0q9-2 14 5Zm266 11q5-7 11-5c3-8 15-8 18 0q8-2 12 5Z"/>
+            </g>
+            <path fill="var(--ridge)" d="M0 49q40-15 80 7t96-1 101-2 80 6 65-10 58-3v46H0Z"/>
+            <g fill="var(--city)">
+                <path d="M0 33h26v12h12v18h12V52h17v16h20V45l11-6 11 6v24h6V56h13v9h15v14h193V62h13V48h16v16h11V52h12V35h16v23h11V42h12V23l9-4 9 4v26h11V31h24v61H0Z"/>
+                <path d="M61 60l3-23 3 23Zm-4-25h14l-2 4H59Zm6-15h2v15h-2Z"/>
+            </g>
+            <path stroke="var(--windows)" stroke-width="3" stroke-dasharray="2 5" d="M23 39v19m-8-19v19m80-12v13m7-13v13m292-19v16m37-28v20m7-20v20m22-9v15"/>
+            <path fill="none" stroke="var(--bridge)" stroke-width="2" d="M113 72h248M127 72q29-4 51-33 75 58 142 0 16 22 40 33M178 37v46m142-46v46"/>
+            <path stroke="var(--bridge)" d="M165 53v19m25-23v23m14-15v15m15-9v9m15-5v5m15-5v5m15-5v5m15-9v9m15-15v15m14-23v23m24-18v18"/>
+            <path fill="var(--shore)" d="M0 54q68 2 113 12t101 26H0Zm480 1q-60-6-116 13t-87 24h203Z"/>
+            <path d="M203 79h42m8 0h19m-45 6h52" stroke="var(--windows)" opacity=".55" stroke-linecap="round"/>
+            <g transform="translate(248 21)">
+                <circle cy="10" r="19" fill="var(--pin)" opacity=".14"/>
+                <path d="M0 27C-4 22-11 17-11 10a11 11 0 0 1 22 0C11 17 4 22 0 27Z" fill="var(--pin)"/>
+                <circle cy="10" r="4.3" fill="var(--city)"/>
+            </g>
+        </svg>`;
+        card.prepend(city);
+
+        const icon = path => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+        const fields = {
+            login:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M5 20a7 6 0 0 1 14 0',
+            password:'M7 10V8a5 5 0 0 1 10 0v2 M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Z M12 14v3',
+            bind_ip:'M12 3 4 6v5q0 6 8 10 8-4 8-10V6Z M9 12l2 2 4-4'
+        };
+        for (const [name, path] of Object.entries(fields)) {
+            const field = card.querySelector(`[name="${name}"]`)?.closest('.gdt-container');
+            const holder = field?.querySelector('.inner-form-input > .gdo-icon');
+            if (holder) holder.innerHTML = icon(path);
+            if (name === 'bind_ip' && holder) field.querySelector('.form-label')?.prepend(holder);
+        }
+        const submit = card.querySelector('.gdt-submit');
+        if (submit) submit.insertAdjacentHTML('beforeend', icon('M4 12h15m-6-6 6 6-6 6'));
+        const recovery = card.querySelector('a[href*="recovery.form"]');
+        if (de && recovery?.textContent.trim() === 'Passwort Vergessen?') recovery.textContent = 'Passwort vergessen?';
+        const back = card.querySelector('a[href*="linkuup.welcome"] .gdo-icon');
+        if (back) back.innerHTML = icon('M20 12H4m6-6-6 6 6 6');
+    };
+
+    const setupDayNight = (topbar, language) => {
+        const account = topbar?.querySelector('.navbar-toggler');
+        if (!account) return;
+        const toggle = document.createElement('button');
+        toggle.className = 'lup-sky-switch';
+        if (!window.LinkUUpSky) return;
+        window.LinkUUpSky.mount(toggle, language);
+        account.before(toggle);
+    };
+
     const ready = () => {
         document.body.classList.add('lup-backend');
         // The selected request language wins over a persisted account default.
         const requestedLanguage = new URL(location.href).searchParams.get('_lang');
-        const de = (requestedLanguage || document.documentElement.lang || window.GDO_LANGUAGE || 'de').startsWith('de');
+        const language = requestedLanguage || document.documentElement.lang || window.GDO_LANGUAGE || 'de';
+        const de = language.startsWith('de');
+        const captions = {
+            de:['Entdecken','Verwalten','Sprache','Willkommen zurück','E-Mail oder Nutzername'],
+            en:['Discover','Manage','Language','Welcome back','Email or username'],
+            es:['Descubrir','Gestionar','Idioma','Te damos la bienvenida','Correo o nombre de usuario'],
+            fr:['Découvrir','Gérer','Langue','Bon retour','E-mail ou identifiant'],
+            it:['Esplora','Gestisci','Lingua','Bentornato','E-mail o nome utente'],
+            ko:['둘러보기','관리','언어','다시 오신 것을 환영합니다','이메일 또는 사용자 이름']
+        };
+        const [discover, manageTitle, languageTitle, welcomeTitle, loginLabel] = captions[language.slice(0, 2).toLowerCase()] || captions.en;
         const labels = de ? {open:'Menü öffnen',close:'Menü schließen',nav:'Navigation',tag:'Zusammen unterwegs',account:'Konto öffnen',areas:'Konto & Bereiche',section:'Bereich auswählen'} : {open:'Open menu',close:'Close menu',nav:'Navigation',tag:'Together nearby',account:'Open account menu',areas:'Account & areas',section:'Choose a section'};
         const trigger = document.getElementById('sidebarToggle');
         const drawer = document.getElementById('sidebar-wrapper');
@@ -422,6 +550,7 @@
             name.textContent=ownLink.textContent.trim().replace(/^\[|\]$/g,'');hint.textContent=de?'Dein Profil ansehen':'View your profile';text.append(name,hint);profile.append(text);scrollBody.prepend(profile);
         }
         const nav = drawer.querySelector('#leftnav');
+        setupDayNight(topbar, language);
         const welcome = nav?.querySelector('a[href*="linkuup.welcome"],a[href*="linkuup;welcome"]')?.closest('li');
         if (welcome) nav.prepend(welcome);
         const lang = drawer.querySelector('.gdo-lang-switch');
@@ -430,12 +559,19 @@
             languages.className = 'lup-drawer-languages';
             languages.setAttribute('aria-label', de ? 'Sprache wählen' : 'Choose language');
             const item = lang.closest('li');
-            languages.append(lang);
+            const caption = document.createElement('div');
+            caption.className = 'lup-drawer-section';
+            caption.textContent = languageTitle;
+            languages.append(caption, lang);
+            const locale = language.slice(0, 2).toLowerCase();
+            lang.querySelectorAll('a[href]').forEach(link => {
+                if (link.pathname.includes('.lang.' + locale + '.')) link.setAttribute('aria-current', 'true');
+            });
             scrollBody.append(languages);
             if (item && !item.textContent.trim()) item.hidden = true;
         }
         if(nav){
-            const section=document.createElement('div');section.className='lup-drawer-section';section.textContent=de?'Entdecken':'Discover';nav.before(section);
+            const section=document.createElement('div');section.className='lup-drawer-section';section.textContent=discover;nav.before(section);
             const manage=document.createElement('ul');manage.className='lup-drawer-manage';
             document.querySelectorAll('#navbarSupportedContent a[href]').forEach(source=>{
                 if(source===ownLink || /admin[.;]|linkuup[.;]main/i.test(source.pathname))return;
@@ -447,15 +583,28 @@
                 if(icon && icons[module])icon.className='fas fa-'+icons[module];
                 item.append(link);manage.append(item);
             });
-            if(manage.children.length){const title=document.createElement('div');title.className='lup-drawer-section';title.textContent=de?'Verwalten':'Manage';nav.after(title,manage);}
+            if(manage.children.length){const title=document.createElement('div');title.className='lup-drawer-section';title.textContent=manageTitle;nav.after(title,manage);}
+        }
+        // Keep the server-rendered time zone form and all of its handlers together.
+        const timeZone = nav?.querySelector('#form_tzform')?.closest('li');
+        if (timeZone) {
+            const list = document.createElement('ul');
+            list.className = 'lup-drawer-local';
+            list.append(timeZone);
+            (scrollBody.querySelector('.lup-drawer-manage') || nav).after(list);
         }
         // Use the app's static line icons; retain the original anchors and permissions.
         const drawerIcons = {"discover": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M16 8l-3 5-5 3 3-5Z\"/></svg>", "friends": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M17 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4\"/></svg>", "settings": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2\"/></svg>", "account": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 21v-2a8 8 0 0 1 16 0v2 M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8\"/></svg>", "credits": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 6h17v14H3Z M3 6V4h14 M15 11h6v5h-6Z\"/></svg>", "gastro": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 3h7v18H4Z M14 3h6v18h-6 M6 7h3 M6 11h3 M16 7h2 M16 11h2\"/></svg>", "private-messages": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 4h16v12H9l-5 4Z\"/></svg>"};
-        const extraPaths = {gallery:'M3 3h18v18H3Z M3 16l5-5 4 4 3-3 6 6 M8 7h.01', news:'M4 3h16v18H4Z M8 7h8 M8 11h8 M8 15h5', logout:'M9 4H4v16h5 M10 12h11 M17 8l4 4-4 4'};
+        const extraPaths = {
+            login:'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4 M3 12h12m-5-5 5 5-5 5',
+            register:'M14 20v-1a6 6 0 0 0-12 0v1 M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 11h6m-3-3v6',
+            avatar:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M6 18q6-7 12 0',
+            gallery:'M3 3h18v18H3Z M3 16l5-5 4 4 3-3 6 6 M8 7h.01', news:'M4 3h16v18H4Z M8 7h8 M8 11h8 M8 15h5', logout:'M9 4H4v16h5 M10 12h11 M17 8l4 4-4 4'};
         Object.entries(extraPaths).forEach(([key,path])=>{drawerIcons[key]='<svg class="lup-nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+path+'"/></svg>';});
         drawer.querySelectorAll('#leftnav a,.lup-drawer-manage a').forEach(link => {
             const route = new URL(link.href).pathname.toLowerCase();
-            const key = /logout/.test(route) ? 'logout' : /gallery/.test(route) ? 'gallery' : /news/.test(route) ? 'news' : /paymentcredits/.test(route) ? 'credits' : /friends/.test(route) ? 'friends' : /account/.test(route) ? 'settings' : /operator|gastro|roomadmin/.test(route) ? 'gastro' : /profile|login|register/.test(route) ? 'account' : /message|chat/.test(route) ? 'private-messages' : 'discover';
+            const key = /logout/.test(route) ? 'logout' : /login/.test(route) ? 'login' :
+                /register/.test(route) ? 'register' : /avatar/.test(route) ? 'avatar' : /gallery/.test(route) ? 'gallery' : /news/.test(route) ? 'news' : /paymentcredits/.test(route) ? 'credits' : /friends/.test(route) ? 'friends' : /account/.test(route) ? 'settings' : /operator|gastro|roomadmin/.test(route) ? 'gastro' : /profile/.test(route) ? 'account' : /message|chat/.test(route) ? 'private-messages' : 'discover';
             const holder = document.createElement('span');
             holder.className = 'gdo-icon';
             holder.innerHTML = drawerIcons[key];
@@ -479,9 +628,7 @@
         trigger.setAttribute('aria-controls', drawer.id);
         const page = document.getElementById('page-content-wrapper');
         const footer = document.querySelector('body > footer');
-        let focusTimer;
         const setOpen = (open, restore = false) => {
-            clearTimeout(focusTimer);
             if (open) {
                 closeAccount();
                 drawer.dataset.lupAnimated = '1';
@@ -494,10 +641,14 @@
             if (page) page.inert = open;
             if (footer) footer.inert = open;
             shade.hidden = !open;
-            if (open) focusTimer = setTimeout(() => {
-                if (document.body.classList.contains('lup-arrival-menu-open')) closeButton.focus();
-            }, 280);
-            else if (restore) trigger.focus();
+            // Never reset focus after the user has already started tabbing.
+            if (open) {
+                closeButton.focus({preventScroll:true});
+                // Some reduced-motion styles finish visibility on the next frame.
+                if (!drawer.contains(document.activeElement)) requestAnimationFrame(() => {
+                    if (!drawer.inert && !drawer.contains(document.activeElement)) closeButton.focus({preventScroll:true});
+                });
+            } else if (restore) trigger.focus();
         };
         trigger.addEventListener('click', event => {
             event.preventDefault(); event.stopImmediatePropagation();
@@ -574,6 +725,7 @@
             enhanceAccountSettings(content, de);
             enhanceEditors(content);
             enhanceCredits(content, de);
+            addNeighbourhood(content);
             enhanceOperatorPreview(content);
             if (/\/news[.;]/i.test(location.pathname)) {
                 content.classList.add('lup-news-page');
@@ -611,16 +763,35 @@
             if (target.origin === current.origin && target.pathname === current.pathname && params(target) === params(current)) link.setAttribute('aria-current', 'page');
         });
         const accountPanel=document.getElementById('navbarSupportedContent');
-        const closeAccount=()=>window.bootstrap?.Collapse?.getInstance(accountPanel)?.hide();
-        document.addEventListener('keydown',e=>{if(e.key==='Escape' && accountPanel?.classList.contains('show')) {closeAccount();document.querySelector('.navbar-toggler')?.focus();}});
-        document.addEventListener('click',e=>{if(accountPanel?.classList.contains('show')&&!e.target.closest('#navbarSupportedContent,.navbar-toggler'))closeAccount();});
+        const account = document.querySelector('.navbar-toggler');
+        // Bootstrap ignores hide() during the opening transition. Honour a
+        // dismissal on 'shown' without moving focus back into the old panel.
+        let dismissOnOpen = false;
+        const accountOpen = () => account?.getAttribute('aria-expanded') === 'true';
+        const closeAccount = () => {
+            if (accountOpen() && accountPanel?.classList.contains('collapsing')) {
+                dismissOnOpen = true;
+                return;
+            }
+            window.bootstrap?.Collapse?.getInstance(accountPanel)?.hide();
+        };
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && accountOpen()) {
+                closeAccount();
+                if (drawer.inert) account.focus();
+            }
+        });
+        const dismissOutside = event => {
+            if (accountOpen() && !event.target.closest('#navbarSupportedContent,.navbar-toggler')) closeAccount();
+        };
+        document.addEventListener('click', dismissOutside);
+        document.addEventListener('focusin', dismissOutside);
         accountPanel?.addEventListener('click', event => {
             const link=event.target.closest('a[href]');
             if (!link || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute('data-bs-toggle')) return;
             closeAccount();
         });
         window.addEventListener('pageshow',closeAccount);
-        const account = document.querySelector('.navbar-toggler');
         account?.setAttribute('aria-label', labels.account);
         if (account) account.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>';
         if (accountPanel) {
@@ -640,16 +811,50 @@
                     icon.setAttribute('aria-hidden', 'true');
                 }
             });
-            accountPanel.addEventListener('shown.bs.collapse', () => accountPanel.querySelector('a[href]')?.focus());
+            accountPanel.addEventListener('show.bs.collapse', () => { dismissOnOpen = false; });
+            accountPanel.addEventListener('shown.bs.collapse', () => {
+                if (dismissOnOpen || !drawer.inert) closeAccount();
+                else accountPanel.querySelector('a[href]')?.focus();
+            });
         }
         // Correct labels only on the login view; no form fields or validation change.
         if (/\/login\.form\.html$/i.test(location.pathname)) {
-            const heading = document.querySelector('#content-wrap .card-title');
-            if (heading) heading.textContent = de ? 'Willkommen zurück' : 'Welcome back';
+            const card = document.querySelector('#content-wrap input[name="login"]')?.closest('.gdt-form');
+            if (card) {
+                decorateLogin(card, welcomeTitle, de);
+                document.title = (de ? 'Anmeldung' : welcomeTitle) + ' · LinkUUp';
+            }
             const identity = document.querySelector('label[for="login"]');
-            if (identity?.firstChild?.nodeType === Node.TEXT_NODE) identity.firstChild.textContent = de ? 'E-Mail oder Nutzername ' : 'Email or username ';
+            if (identity?.firstChild?.nodeType === Node.TEXT_NODE) identity.firstChild.textContent = loginLabel + ' ';
         }
     };
-    const initialize = () => { try { ready(); } finally { document.documentElement.classList.remove('lup-view-pending'); } };
+    // The existing privacy overlay covers the form. Keep initial focus on
+    // the notice itself, never on a hidden field or the consent action.
+    const focusNotice = () => {
+        const notice = document.querySelector('#gdo_dsgvo_panel .gdo_dsgvo_info');
+        if (!notice) return;
+        const message = notice.querySelector('p');
+        if (message) {
+            message.id ||= 'lup-notice-text';
+            notice.setAttribute('aria-labelledby', message.id);
+        }
+        notice.setAttribute('role', 'dialog');
+        notice.setAttribute('aria-modal', 'true');
+        notice.tabIndex = -1;
+        const guard = () => {
+            if (!notice.isConnected) {
+                document.removeEventListener('focusin', guard);
+                return;
+            }
+            if (!notice.contains(document.activeElement) && notice.getClientRects().length &&
+                getComputedStyle(notice).visibility === 'visible') notice.focus({preventScroll:true});
+        };
+        document.addEventListener('focusin', guard);
+        guard();
+    };
+    const initialize = () => {
+        try { ready(); } finally { document.documentElement.classList.remove('lup-view-pending'); }
+        focusNotice();
+    };
     document.getElementById('content-wrap') ? initialize() : document.addEventListener('DOMContentLoaded', initialize, {once:true});
 })();

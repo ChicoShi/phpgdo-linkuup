@@ -11,6 +11,7 @@ use GDO\Core\GDT_Checkbox;
 use GDO\Core\GDT_Enum;
 use GDO\Core\GDT_Secret;
 use GDO\Core\GDT_String;
+use GDO\Core\GDT_Template;
 use GDO\Core\GDT_UInt;
 use GDO\Date\GDT_Duration;
 use GDO\Core\Method;
@@ -27,6 +28,7 @@ use GDO\UI\GDT_Divider;
 use GDO\UI\GDT_Length;
 use GDO\UI\GDT_Link;
 use GDO\UI\GDT_Page;
+use GDO\UI\GDT_Paragraph;
 use GDO\UI\GDT_Redirect;
 use GDO\User\GDO_User;
 use GDO\User\GDT_ACLRelation;
@@ -221,7 +223,7 @@ final class Module_LinkUUp extends GDO_Module
 	{
 		if ($this->backendScriptsIncluded) return;
 		$this->backendScriptsIncluded = true;
-		\GDO\Core\GDT_Template::$THEMES = ['lup-backend' => $this->filePath('thm/lup/')] + \GDO\Core\GDT_Template::$THEMES;
+		GDT_Template::$THEMES = ['lup-backend' => $this->filePath('thm/lup/')] + GDT_Template::$THEMES;
 		$this->addJS('js/lup-backend-location-status.js');
 		$this->addCSS('css/lup.css');
 		$this->addCSS('css/lup-arrival-flow.css');
@@ -235,6 +237,8 @@ final class Module_LinkUUp extends GDO_Module
         $this->addJS('js/lup-connected-route.js');
 		$this->addJS('js/lup-scroll-finale.js');
         $this->addJS('js/lup-living-background.js');
+        $this->addJS('js/lup-horizon.js');
+        $this->addCSS('css/lup-horizon.css');
         $this->addJS('js/lup-backend-shell.js');
 		$this->addCSS('css/lup-world-journey.css');
 		$this->addCSS('css/lup-backend-shell.css');
@@ -321,6 +325,11 @@ final class Module_LinkUUp extends GDO_Module
 		if (BackendLayout::supports($method))
 		{
 			$this->includeBackendScripts();
+			// Only Contact uses the plain message field, including after a form reset.
+			if ($method instanceof \GDO\Contact\Method\Form)
+			{
+				GDT_Template::$THEMES = ['lup-contact' => $this->filePath('thm/contact/')] + GDT_Template::$THEMES;
+			}
 		}
 		// Public display data only. Checkout remains authoritative for tax and fees.
 		if (BackendLayout::supports($method) && GDO_User::current()->isAuthenticated() &&
@@ -422,7 +431,21 @@ final class Module_LinkUUp extends GDO_Module
 
 	public function hookUserAuthenticated(GDO_User $user)
 	{
-		GDT_Redirect::to(href('LinkUUp', 'Statistics'));
+		if ($user->isMember() && $this->isOperatorLogin())
+		{
+			GDT_Redirect::to(href('LinkUUp', 'OperatorApply'));
+			return;
+		}
+		$hasRooms = $user->isMember() && LUP_Room::getEditableRooms($user);
+		GDT_Redirect::to(href('LinkUUp', $hasRooms ? 'Statistics' : 'Welcome'));
+	}
+
+	private function isOperatorLogin(): bool
+	{
+		global $me;
+		// Only this specific local destination is accepted, never an arbitrary return URL.
+		return $me instanceof \GDO\Login\Method\Form &&
+			$me->getInputFor('_backto') === href('LinkUUp', 'OperatorApply');
 	}
 
 	#############
@@ -464,6 +487,17 @@ final class Module_LinkUUp extends GDO_Module
 
 	public function hookLoginForm(GDT_Form $form)
 	{
+		if ($this->isOperatorLogin())
+		{
+			$form->text('lup_operator_login');
+			$form->getField('_backto')?->initial(href('LinkUUp', 'OperatorApply'));
+		}
+		if ($bind = $form->getField('bind_ip'))
+		{
+			$bind->attr('aria-describedby', 'lup-bind-ip-help');
+			$form->addField(GDT_Paragraph::make()->textRaw(
+				'<span id="lup-bind-ip-help">' . html(t('lup_bind_ip_help')) . '</span>'));
+		}
 		$a = $form->actions();
 		$a->removeFieldNamed('link_fb_auth');
 		$a->removeFieldNamed('link_instagram_auth');
@@ -483,7 +517,7 @@ final class Module_LinkUUp extends GDO_Module
 
 	public function hookRecoveryForm(GDT_Form $form)
 	{
-		$form->addField(GDT_Link::make('link_login')->href(href('Login', 'Form')));
+		$form->actions()->addField(GDT_Link::make('link_login')->href(href('Login', 'Form'))->text('lup_recovery_back'));
 	}
 
 	public function hookAccountChanged()

@@ -19,6 +19,12 @@ check($s['orders'][0]['payment']==='simulated_captured','capture');O::transition
 O::transition($s,'owner',$o['id'],'refunded');check($s['orders'][0]['payment']==='simulated_refunded','refund');
 rejects(function()use(&$s,$o){O::message($s,'intruder',$o['id'],'hello');});
 O::message($s,'guest',$o['id'],'hello');check(count($s['orders'][0]['messages'])===1,'message');
+$copy=$s;
+O::message($copy,'guest',$o['id'],str_repeat('ü',1000));
+O::message($copy,'owner',$o['id'],str_repeat('😊',500));
+check(count($copy['orders'][0]['messages'])===3,'multilingual message length');
+rejects(function()use(&$copy,$o){O::message($copy,'guest',$o['id'],str_repeat('ü',1001));});
+rejects(function()use(&$copy,$o){O::message($copy,'owner',$o['id'],str_repeat('😊',501));});
 foreach([0,-1,21,1.5,'2'] as $q)rejects(function()use(&$s,$r,$q){$r['key']=bin2hex(random_bytes(10));$r['lines'][0]['qty']=$q;O::place($s,'guest',$r);});
 rejects(fn()=>O::menu([$row,$row]));
 rejects(function()use(&$s,$r){$r['key']='another-order-123';$r['expectedTotal']=1;O::place($s,'guest',$r);});

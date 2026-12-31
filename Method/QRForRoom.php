@@ -1,6 +1,7 @@
 <?php
 namespace GDO\LinkUUp\Method;
 use GDO\Core\GDT;
+use GDO\Core\GDT_Checkbox;
 use GDO\Core\GDT_Object;
 use GDO\LinkUUp\LUP_Room;
 use GDO\LinkUUp\Module_LinkUUp;
@@ -19,6 +20,7 @@ class QRForRoom extends \GDO\Core\Method {
     {
         return [
             GDT_Object::make('room_id')->table(LUP_Room::table())->notNull(),
+            GDT_Checkbox::make('chat')->initial('0'),
         ];
     }
 
@@ -32,6 +34,9 @@ class QRForRoom extends \GDO\Core\Method {
     }
 
     private function getQRCodeContent(LUP_Room $room) {
+        if ($this->gdoParameterValue('chat')) {
+            return $room->url_chat();
+        }
         $mod = Module_LinkUUp::instance();
         return $mod->cfgAppUrl() . '#!/location/' . $room->getID();
     }

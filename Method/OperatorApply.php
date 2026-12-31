@@ -1,15 +1,31 @@
 <?php
 declare(strict_types=1);
 namespace GDO\LinkUUp\Method;
-use GDO\Core\{GDT,GDT_String,GDT_Text,GDT_Select};
+use GDO\Core\{Application,GDT,GDT_String,GDT_Text,GDT_Select};
 use GDO\Form\{MethodForm,GDT_Form,GDT_AntiCSRF,GDT_Submit};
 use GDO\LinkUUp\Commerce\OperatorApplications;
 use GDO\LinkUUp\LUP_Room;
 use GDO\User\GDO_User;
-use GDO\UI\GDT_Paragraph;
+use GDO\UI\{GDT_Paragraph,GDT_Redirect};
 final class OperatorApply extends MethodForm
 {
     public function getMethodTitle(): string {return 'Betrieb anmelden';}
+
+    public function isGuestAllowed(): bool { return false; }
+
+    public function checkPermission(GDO_User $user, bool $silent = false): ?GDT
+    {
+        // The framework checks permissions before LinkUUp's layout hook runs.
+        // A public page visit goes straight to the normal member login.
+        if (!$silent && !$user->isMember() && Application::$MODE_DETECTED === GDT::RENDER_WEBSITE &&
+            !Application::instance()->isAPI() && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET')
+        {
+            $back = rawurlencode(href('LinkUUp', 'OperatorApply'));
+            return GDT_Redirect::make()->href(href('Login', 'Form', '&_backto=' . $back))->time(0);
+        }
+        return parent::checkPermission($user, $silent);
+    }
+
     protected function createForm(GDT_Form $form): void
     {
         $uid=GDO_User::current()->getID();$choices=[];
